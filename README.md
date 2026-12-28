@@ -358,9 +358,7 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 ### 请夜鹭吃条鱼 <img src="website/heron.png" width="30" height="20" alt="">
 
-字体还没开发完善，不好意思要赞助……
-
-愿意试一试，发现问题再告诉我，就是对夜鹭最好的支持。谢谢你！
+字体尚未开发完善，现在愿意试一试字体并给我反馈，就是对夜鹭最好的支持！
 
 <details>
 <summary>赞助须知</summary>
