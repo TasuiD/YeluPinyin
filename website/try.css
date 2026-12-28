@@ -275,9 +275,11 @@ footer .support{grid-column:span 2}
 #support-dialog h2{font-size:20px}
 #support-dialog button{width:32px;height:32px}
 #support-dialog button:hover{background:var(--line)}
-#support-status{padding:16px 0;margin:18px 0;border-block:1px solid var(--line)}
-#support-dialog ul{margin:0;padding-left:1.3em;font-size:13px;color:#595959}
-.dark #support-dialog ul{color:#bfbfbf}
+#support-status{margin:0 0 12px}
+.support-notes{margin-top:14px;font-size:13px;color:#666}
+.dark .support-notes{color:#bfbfbf}
+.support-notes summary{cursor:pointer;width:fit-content;padding-block:4px}
+.support-notes ul{margin:6px 0 0;padding-left:1.4em}
 .download-note a,footer a{display:inline;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .download-styles{list-style:none;margin:0;padding:0;border-top:1px solid #ccc;color:#666;font-size:13px}
 .download-styles{row-gap:6px}

@@ -1,6 +1,9 @@
 const $ = s=>document.querySelector(s)
 const supportDialog=$('#support-dialog')
-$('#support-open').onclick=()=>supportDialog.showModal()
+$('#support-open').onclick=()=>{
+ supportDialog.querySelector('details').open=false
+ supportDialog.showModal()
+}
 supportDialog.addEventListener('click',event=>{
  if(event.target!==supportDialog)return
  const {left,right,top,bottom}=supportDialog.getBoundingClientRect()
