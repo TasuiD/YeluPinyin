@@ -1,0 +1,184 @@
+const $ = s=>document.querySelector(s)
+const supportDialog=$('#support-dialog')
+$('#support-open').onclick=()=>supportDialog.showModal()
+supportDialog.addEventListener('click',event=>{
+ if(event.target!==supportDialog)return
+ const {left,right,top,bottom}=supportDialog.getBoundingClientRect()
+ if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom)supportDialog.close()
+})
+const view=$('#view')
+// Web-only variation sequences (一 + VS177–242) keep commands in the Han run.
+// Decode aliases before copying text or syncing with the raw editor.
+const alphabet='.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-·'
+const alias=/一([\u{E01A0}-\u{E01E1}])/gu
+const decode=s=>s.replace(alias,(_,vs)=>alphabet[vs.codePointAt(0)-0xe01a0])
+const encode=s=>s.replace(/(?<=[\p{Script=Han}])(?:\.(?:[A-Za-z]+[0-4]|r|·|-))*(?:\/)?/gu,m=>Array.from(m,c=>'一'+String.fromCodePoint(0xe01a0+alphabet.indexOf(c))).join(''))
+document.querySelectorAll('.intro [data-input],.bird[data-input]').forEach(el=>{
+ const source=document.createElement('span')
+ source.className='plain-heading'
+ source.textContent=el.textContent
+ el.replaceChildren(source)
+ el.dataset.shaped=encode(el.dataset.input)
+})
+document.querySelectorAll('.download-styles .bird').forEach((bird,index)=>{
+ const tip=document.createElement('span')
+ tip.id='bird-tip-'+index
+ tip.setAttribute('role','tooltip')
+ tip.textContent='其实我是夜师傅哒'
+ bird.tabIndex=0
+ bird.setAttribute('aria-describedby',tip.id)
+ bird.append(tip)
+ bird.addEventListener('click',()=>{bird.focus({preventScroll:true});bird.classList.remove('dismissed')})
+ bird.addEventListener('keydown',event=>{
+  if(event.key==='Escape')bird.classList.add('dismissed')
+ })
+ for(const event of ['pointerenter','focus'])bird.addEventListener(event,()=>bird.classList.remove('dismissed'))
+})
+const sourceInput=$('#source')
+function resize(el){
+ if(el!==view)return
+ el.style.height=el===view?'0px':'auto'
+ el.style.height=(el.scrollHeight+1)+'px'
+}
+function change(el,text,start,end=start){
+ const position=n=>encode(decode(el.value.slice(0,n))).length
+ const a=start??position(el.selectionStart),b=end??position(el.selectionEnd)
+ const val=encode(text)
+ if(el.value!==val){
+  el.value=val
+  el.setSelectionRange(Math.min(a,val.length),Math.min(b,val.length))
+ }
+ if(el.raw && el.raw.value!==text){el.raw.value=text;resize(el.raw)}
+ if(el===view && sourceInput.value!==text){sourceInput.value=text}
+ resize(el)
+}
+function atomicDelete(el,e){
+ if(e.isComposing || !['deleteContentBackward','deleteContentForward'].includes(e.inputType))return
+ let a=el.selectionStart,b=el.selectionEnd
+ const back=e.inputType==='deleteContentBackward'
+ for(const m of el.value.matchAll(/一\u{E01A0}(?:一[\u{E01A1}-\u{E01E1}])+/gu)){
+  const i=m.index,j=i+m[0].length
+  if(a===b && ((back && a>i && a<=j)||(!back && a>=i && a<j))){
+   a=i;b=j
+  }else if(a<b && a<j && b>i){
+   a=Math.min(a,i);b=Math.max(b,j)
+  }else if((a===b&&!back&&a===i-1) || (a<b && b===i && a<=i-1)){
+   b=j
+  }else continue
+  el.setSelectionRange(a,b)
+ }
+}
+function editor(el,text){
+ el.spellcheck=false; el.autocapitalize='off';el.autocomplete='off';el.placeholder=el===view?'在这里输入汉字':'输入汉字'
+ change(el,text,0)
+ el.addEventListener('beforeinput',e=>atomicDelete(el,e))
+ el.addEventListener('input',e=>{if(!e.isComposing)change(el,decode(el.value));else resize(el)})
+ el.addEventListener('compositionend',()=>change(el,decode(el.value)))
+ el.addEventListener('copy',e=>{
+  e.clipboardData.setData('text/plain',decode(el.value.slice(el.selectionStart,el.selectionEnd)))
+  e.preventDefault()
+ })
+ el.addEventListener('cut',e=>{
+  e.clipboardData.setData('text/plain',decode(el.value.slice(el.selectionStart,el.selectionEnd)))
+  e.preventDefault();el.setRangeText('');change(el,decode(el.value))
+ })
+}
+editor(view,'孤帆远影碧空尽，\n唯/见/长江/天际/流/。')
+function readSource(){change(view,sourceInput.value)}
+sourceInput.addEventListener('input',e=>{if(!e.isComposing)readSource()})
+sourceInput.addEventListener('compositionend',readSource)
+const slider=$('#size')
+function fit(){
+ const size=Number(slider.value)
+ $('#size-value').value=size+' px'
+ $('#smaller').disabled=size===16
+ $('#larger').disabled=size===88
+ $('#stage').style.setProperty('--fs',size+'px')
+ resize(view)
+}
+slider.oninput=fit
+$('#smaller').onclick=()=>{slider.stepDown(4);fit()}
+$('#larger').onclick=()=>{slider.stepUp(4);fit()}
+fit()
+function createPair(parent,title,text){
+ const pair=document.createElement('div')
+ pair.className='example'
+ pair.innerHTML='<textarea rows="1" class="ink"></textarea><textarea class="raw" spellcheck="false" autocapitalize="off" autocomplete="off" rows="1" placeholder="输入汉字和拼音音节"></textarea>'
+ const el=pair.querySelector('.ink')
+ el.setAttribute('aria-label',title+'，显示效果')
+ const raw=el.raw=pair.querySelector('.raw')
+ raw.setAttribute('aria-label',title+'，实际输入')
+ parent.append(pair)
+ editor(el,text)
+ const syncRaw=()=>change(el,raw.value,0)
+ raw.addEventListener('input',e=>{if(!e.isComposing)syncRaw()})
+ raw.addEventListener('compositionend',syncRaw)
+}
+function feature(parent,[title,desc,text],level='h3'){
+ const block=document.createElement('article')
+ block.innerHTML='<div class="caption"><'+level+'></'+level+'><p></p></div>'
+ block.querySelector(level).textContent=title
+ block.querySelector('p').textContent=desc
+ parent.append(block)
+ createPair(block,title,text)
+ return block
+}
+const casesRoot=$('#cases')
+const [automatic,manual,capital,erhua,words,punctuation]=examples
+const autoSection=feature(casesRoot,automatic)
+autoSection.className='automatic'
+autoSection.querySelector('.caption').append($('#reading-notes').content.cloneNode(true))
+const guide=document.createElement('section')
+guide.className='manual'
+guide.setAttribute('aria-labelledby','manual-title')
+guide.innerHTML='<div class="manual-intro"><h3 id="manual-title">指定读音</h3><p>在汉字后依次输入半角句点、拼音音节和声调数字，中间不加空格。指定的读音优先于自动注音。</p></div>'
+casesRoot.append(guide)
+const lessons=[
+ ['多音字选音','同一个汉字在不同词语中的读音可分别指定。',manual[2]],
+ [syllables[0][0],'1、2、3、4 分别表示阴平、阳平、上声和去声，0 表示轻声。',syllables[0][1]],
+ [syllables[1][0],'输入时，用英文字母 v 代替 ü。',syllables[1][1]]
+]
+lessons.forEach(([title,desc,text])=>{
+ const part=document.createElement('div')
+ part.className='lesson'
+ const heading=document.createElement('h4')
+ heading.textContent=title
+ const p=document.createElement('p')
+ p.textContent=desc
+ part.append(heading,p)
+ guide.append(part)
+ createPair(part,title,text)
+})
+feature(guide,capital,'h4')
+feature(guide,erhua,'h4')
+const joined=document.createElement('section')
+joined.className='joined'
+joined.setAttribute('aria-labelledby','joined-title')
+casesRoot.append(joined)
+const wordsBlock=feature(joined,words)
+const wrapNote=document.createElement('small')
+wrapNote.className='reading-notes'
+wrapNote.textContent='若换行拆开词语，请在词尾斜杠后手动换行。'
+wordsBlock.querySelector('.caption').append(wrapNote)
+joined.querySelector('h3').id='joined-title'
+feature(joined,punctuation,'h4')
+// Keep the fixed editing space, allowing wrapped examples to fit on narrow screens.
+const exampleFields=[...casesRoot.querySelectorAll('textarea')]
+function fitExamples(){
+ const narrow=window.matchMedia('(max-width: 1100px)').matches
+ for(const field of exampleFields){
+  field.style.removeProperty('min-height')
+  if(narrow)field.style.overflowY='hidden'
+ }
+ if(!narrow)return
+ const heights=exampleFields.map(field=>field.scrollHeight>field.clientHeight
+  ? Math.min(field.scrollHeight,field.classList.contains('ink')?320:160) : 0)
+ exampleFields.forEach((field,i)=>{
+  if(heights[i])field.style.minHeight=heights[i]+'px'
+  field.style.removeProperty('overflow-y')
+ })
+}
+function reflow(){resize(view);fitExamples()}
+fitExamples()
+window.addEventListener('resize',reflow)
+document.fonts.load('56px Trial','银行').then(reflow).catch(()=>$('#error').hidden=false)
