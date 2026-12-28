@@ -86,7 +86,7 @@
 
 手动指定的读音优先于自动注音结果。
 
-![行.xing2 和行.hang2 指定不同读音，女.nv3 和吗.ma0 标注 ü 与轻声](assets/images/wenkai/03-manual.png)
+![行.xing2 和行.hang2 指定不同读音](assets/images/wenkai/03-manual.png)
 
 ### 拼音首字母大写
 
