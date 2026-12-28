@@ -272,7 +272,7 @@ footer .support{grid-column:span 2}
 #support-dialog{font:14px/1.75 system-ui,sans-serif;padding:clamp(20px,5vw,32px);color:var(--ink)}
 #support-dialog::backdrop{background:#0007}
 #support-dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-#support-dialog h2{font-size:20px}
+#support-dialog h2{display:flex;align-items:center;gap:6px;font-size:20px}
 #support-dialog button{width:32px;height:32px}
 #support-dialog button:hover{background:var(--line)}
 #support-status{margin:0 0 12px}

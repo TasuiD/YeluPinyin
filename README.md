@@ -360,7 +360,7 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 ## 赞助
 
-### 请夜鹭吃条鱼
+### 请夜鹭吃条鱼 <img src="website/heron.png" width="30" height="20" alt="">
 
 字体还没开发完善，不好意思要赞助……
 
