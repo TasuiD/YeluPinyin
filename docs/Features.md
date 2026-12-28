@@ -58,7 +58,7 @@
 
 ### 1.2 使用方法
 
-1. 安装下载包中的 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf`，或仓库中单独提供的 `YeluPinyinWenKai-Regular.ttf`。
+1. 安装解压后 `字体_fonts/` 文件夹中的 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf`，或仓库中单独提供的 `YeluPinyinWenKai-Regular.ttf`。
 2. 重新打开文字编辑或排版软件。
 3. 输入或选中中文文本。
 4. 将字体设置为「夜鹭拼音文楷」或「Yelu Pinyin WenKai」。

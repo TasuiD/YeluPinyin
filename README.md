@@ -40,7 +40,7 @@
 
 **[下载完整发布包](../../releases/tag/v0.200-beta)**
 
-完整发布包包含字体文件、使用说明、第三方资源说明及许可证。
+解压后，用浏览器打开根目录的 `使用手册_UserGuide.html`，即可离线查看安装方法、9 张实排样张、排错指南和指令速查表。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
 
 也可以单独获取 [YeluPinyinWenKai-Regular.ttf](fonts/WenKai/YeluPinyinWenKai-Regular.ttf)。
 
@@ -136,7 +136,7 @@
 
 ### 1. 安装字体
 
-下载并解压完整发布包，双击 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf` 安装字体。
+下载并解压完整发布包，打开 `字体_fonts` 文件夹，双击 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf` 安装字体。
 
 如果单独下载了仓库中的 `YeluPinyinWenKai-Regular.ttf`，可以直接双击安装。
 
