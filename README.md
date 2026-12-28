@@ -36,11 +36,11 @@
 | 拼音基础字形 | Klee One |
 | 字体许可 | SIL Open Font License 1.1 |
 
-**[下载完整发布包](../../releases/tag/v0.200-beta)**
+**[下载完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200-beta/YeluPinyinWenKai-v0.200-beta.zip)**
 
 解压后，用浏览器打开根目录的 `使用手册_UserGuide.html`，即可离线查看安装方法、9 张实排样张、排错指南和指令速查表。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
 
-也可以单独获取 [YeluPinyinWenKai-Regular.ttf](fonts/WenKai/YeluPinyinWenKai-Regular.ttf)。
+分发字体时，请一并保留版权声明和许可证。
 
 所有公开发布版本均可通过 [Releases](../../releases) 页面获取。
 
@@ -135,8 +135,6 @@
 ### 1. 安装字体
 
 下载并解压完整发布包，打开 `字体_fonts` 文件夹，双击 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf` 安装字体。
-
-如果单独下载了仓库中的 `YeluPinyinWenKai-Regular.ttf`，可以直接双击安装。
 
 安装完成后，重新打开文字编辑或排版软件。
 
@@ -354,7 +352,7 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 5. 实际显示效果与预期结果。
 6. 相关截图（如有）。
 
-提交反馈前，请移除学生姓名、联系方式及其他个人隐私信息。
+提交反馈前，请隐去个人信息。
 
 ## 赞助
 
