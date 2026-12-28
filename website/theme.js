@@ -15,3 +15,31 @@ themeButton.onclick=()=>{
 }
 systemDark.addEventListener('change',renderTheme)
 renderTheme()
+
+const mast=document.querySelector('.mast')
+const menuToggle=document.querySelector('#menu-toggle')
+const siteNav=document.querySelector('#site-nav')
+function setMenu(open){
+ mast.classList.toggle('menu-open',open)
+ menuToggle.setAttribute('aria-expanded',String(open))
+ menuToggle.setAttribute('aria-label',open?'收起导航':'展开导航')
+}
+menuToggle.addEventListener('click',event=>{
+ const open=!mast.classList.contains('menu-open')
+ setMenu(open)
+ if(open && event.detail===0)siteNav.querySelector('a').focus({preventScroll:true})
+})
+document.addEventListener('click',event=>{
+ if(!mast.contains(event.target) || event.target.closest('.mast a'))setMenu(false)
+})
+document.addEventListener('focusin',event=>{
+ if(!mast.contains(event.target))setMenu(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && mast.classList.contains('menu-open')){
+  setMenu(false)
+  menuToggle.focus({preventScroll:true})
+ }
+})
+matchMedia('(max-width:800px)').addEventListener('change',()=>setMenu(false))
+window.addEventListener('pageshow',()=>setMenu(false))

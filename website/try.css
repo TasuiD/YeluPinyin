@@ -150,10 +150,19 @@ header{position:sticky;top:0;z-index:10;padding:0;font:500 16px/1.4 system-ui,"P
 .mast .brand:hover,.mast #theme:hover{background:none;text-decoration:none;opacity:.8}
 html{scroll-padding-top:76px}
 #intro{scroll-margin-top:0}
+.mast .mobile-github,#menu-toggle,#menu-toggle .close-icon{display:none}
 @media(max-width:1010px){.mast b{display:none}}
 @media(max-width:800px){
  .mast{grid-template-columns:1fr auto;padding:0 16px;min-height:54px;font-size:15px}
- .mast [role=navigation]{display:none}
+ .mast [role=navigation],.mast .desktop-github{display:none}
+ .mast .mobile-github,#menu-toggle{display:inline-flex}
+ #menu-toggle{width:40px;margin-right:-6px}
+ #menu-toggle svg{width:23px;height:23px}
+ #menu-toggle[aria-expanded=true] .open-icon{display:none}
+ #menu-toggle[aria-expanded=true] .close-icon{display:inline}
+ .mast{background:inherit}
+ .mast.menu-open [role=navigation]{display:flex;position:absolute;inset:100% 0 auto;background:inherit;align-items:stretch;flex-direction:column;gap:2px;padding:6px 22px 18px;font-size:18px;max-height:calc(100dvh - 55px);overflow:auto;border-bottom:1px solid #555}
+ .mast.menu-open [role=navigation] a{justify-content:flex-start;min-height:48px;flex-shrink:0}
  .mast .brand{gap:4px}.mast strong{font-size:18px}
  .mast img{width:36px;height:24px}
  .mast-actions{gap:16px}

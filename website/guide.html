@@ -7,14 +7,15 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <title>夜鹭拼音 · 使用说明与许可证</title>
 <link rel="icon" type="image/png" href="heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=118"></head><body>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=119"></head><body>
 <header><div class="mast">
 <a class="brand" href="./#intro"><img src="heron.png" width="48" height="32" alt=""><strong>夜鹭拼音</strong><b lang="en">Yelu Pinyin Project</b></a>
-<div role="navigation" aria-label="主导航"><a href="./#intro">简介</a><a href="./#trial">试排</a><a href="./#features">功能</a><a href="guide.html" aria-current="page">使用说明</a></div>
+<div id="site-nav" role="navigation" aria-label="主导航"><a href="./#intro">简介</a><a href="./#trial">试排</a><a href="./#features">功能</a><a href="guide.html" aria-current="page">使用说明</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div class="mast-actions">
-<a href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="desktop-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <a href="./#downloads">下载</a>
 <button id="theme" aria-label="切换日间与夜间模式"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+<button type="button" id="menu-toggle" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M4 4l16 16M4 20 20 4"/></svg></button>
 </div></div></header>
 <main class="wrap user-guide">
 <div class="guide-menu" role="tablist" aria-label="说明目录" aria-orientation="vertical">
@@ -329,7 +330,7 @@ authorization of the copyright holder.
 <p class="guide-end"><a href="./#downloads">返回下载区</a></p>
 </div>
 </main>
-<script src="theme.js"></script><script>
+<script src="theme.js?v=2"></script><script>
 const tabs=Array.from(document.querySelectorAll('.guide-menu [role=tab]'))
 function selectGuide(){
  const active=location.hash==='#license'?tabs[1]:tabs[0]
