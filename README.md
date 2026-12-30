@@ -358,21 +358,14 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 ### 请夜鹭吃条鱼 <img src="website/heron.png" width="30" height="20" alt="">
 
-「人参」的「参」读 shēn，「很多人参加」的「参」却要读 cān。为了让夜鹭少认错这样的字，我会把词放回句子里，一句一句试。
-
-你的支持能让我花更多时间校订多音字、调整拼音间距，测试不同软件里的排版效果。
+你的支持能让我花更多时间更新并维护夜鹭项目！
 
 <a href="website/YeluPinyin-Support.png"><img src="website/YeluPinyin-Support.png" width="512" alt="扫描二维码，请夜鹭吃条鱼。左侧为微信赞赏码，右侧为支付宝收款码。"></a>
 
-**[在官网查看赞助方式](https://tasuid.github.io/YeluPinyin/#support)** · 赞助完全自愿，不影响字体的获取、使用及商业授权。
-
-遇到标错的字，欢迎把原句和预期读音发到 [GitHub Issues](../../issues) 或 QQ 群 `625634328`。谢谢你！
-
-<details>
+<details open>
 <summary>赞助须知</summary>
 
-- 付款前请核对收款账户信息，谨防冒充。
-- 未成年人请在监护人同意下进行赞助。
+赞助完全自愿，不影响字体的获取、使用及商业授权。
 
 </details>
 

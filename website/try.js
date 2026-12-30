@@ -2,7 +2,7 @@ const $ = s=>document.querySelector(s)
 const supportDialog=$('#support-dialog')
 function openSupport(){
  if(supportDialog.open)return
- supportDialog.querySelector('details').open=false
+ supportDialog.querySelector('details').open=true
  supportDialog.showModal()
  supportDialog.scrollTop=0
 }
