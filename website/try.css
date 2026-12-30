@@ -114,7 +114,7 @@ article{padding:24px 0}
 h3{font-size:22px}
 }
 @media(max-width:510px){.wrap{width:90%}}
-@font-face{font-family:Trial;src:url(WenKai.woff2?v=200) format("woff2");font-display:swap}
+@font-face{font-family:Trial;src:url(WenKai.woff2?v=200-ge4) format("woff2");font-display:swap}
 
 
 textarea.ink,#view.ink{display:block;min-width:0;width:100%;padding:3px 0;resize:none;overflow:hidden;field-sizing:content;min-height:1.92em;max-height:60vh;overflow-y:auto;text-align:left;font:inherit;font-family:Trial,serif;line-height:1.92;letter-spacing:normal;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--ink);border:0;border-radius:0;background:white;cursor:text;scroll-margin-top:96px;caret-color:#111}
@@ -448,9 +448,9 @@ footer .support{grid-column:span 2}
 .license-reader pre:not([lang]){font:15px/1.85 system-ui,sans-serif}
 
 /* The title and bird specimens are outlines from the shipped fonts. */
-@font-face{font-family:YeluSong;src:url(Song.woff2?v=200) format("woff2");font-display:swap}
-@font-face{font-family:YeluHei;src:url(Hei.woff2?v=201) format("woff2");font-display:swap}
-@font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200) format("woff2");font-display:swap}
+@font-face{font-family:YeluSong;src:url(Song.woff2?v=200-ge4) format("woff2");font-display:swap}
+@font-face{font-family:YeluHei;src:url(Hei.woff2?v=201-ge4) format("woff2");font-display:swap}
+@font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200-ge4) format("woff2");font-display:swap}
 textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
 .fonts [data-face]{cursor:pointer;color:var(--ink)}
 .fonts .active{color:white}
@@ -475,9 +475,18 @@ textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
 html[lang="en"] .intro h1{font:500 clamp(26px,2.6vw,36px)/1.12 "Crimson Pro",serif;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
 html[lang="en"] .intro-info{gap:16px}
 html[lang="en"] .type-choices{--step:min(25cqi,88px);margin-left:min(0px,calc(20px - var(--step)/2))}
-html[lang="en"] .type-choices button{font-size:clamp(12px,4.15cqi,15px)}
-html[lang="en"] .fonts button span{font-size:14px}
-html[lang="en"] .fonts button{padding:6px}
+html[lang="en"] .type-choices button{flex-direction:column;gap:2px;padding-block:4px 10px;font-size:clamp(12px,4.15cqi,15px)}
+html[lang="en"] :is(.type-choices,.fonts) b{font-size:clamp(16px,6.25cqi,20px);line-height:1.25;font-weight:400;font-synthesis:none;white-space:nowrap}
+html[lang="en"] .controls>div:first-child{width:min(100%,330px);container-type:inline-size}
+html[lang="en"] .fonts{gap:4px}
+html[lang="en"] .fonts button{flex:1 0 auto;padding:7px 2px}
+html[lang="en"] .fonts button span{font-size:clamp(12px,4.2cqi,14px)}
+html[lang="en"] .fonts small{left:auto;right:0;transform:none}
+@container (max-width:255px){
+ html[lang="en"] .fonts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ html[lang="en"] .fonts button{grid-column:span 2}
+ html[lang="en"] .fonts button:nth-last-child(-n+2){grid-column:span 3}
+}
 html[lang="en"] .download-styles h3{width:calc(100% + 24px);text-wrap:balance}
 html[lang="en"] .download-styles li>span{white-space:nowrap}
 html[lang="en"] .user-guide code{word-break:keep-all}
@@ -492,16 +501,9 @@ html[lang="en"] .user-guide details[open] summary{font-weight:600}
  html[lang="en"] .intro .intro-title{align-self:center}
  html[lang="en"] .intro .type-choices{position:relative;top:auto}
 }
-@media(min-width:985px) and (max-width:1180px),(max-width:365px){
- html[lang="en"] .fonts{gap:4px}
- html[lang="en"] .fonts button span{font-size:13px}
- html[lang="en"] .fonts button{padding-inline:4px}
-}
 @media(max-width:480px){
  html[lang="en"] .user-guide dl{display:block}
  html[lang="en"] .user-guide dt{font-weight:600;margin-top:10px}
  html[lang="en"] .language button{padding-inline:10px}
  html[lang="en"] .type-choices{margin-left:0}
- html[lang="en"] .fonts{gap:4px}
- html[lang="en"] .fonts button{padding-inline:4px}
 }

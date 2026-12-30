@@ -9,7 +9,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" type="image/png" href="../heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=203"></head><body>
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=204"></head><body>
 <svg style="display:none"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
@@ -33,10 +33,10 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="specimen" role="img" lang="zh-CN" aria-label="用字体实现汉语拼音的规范排版">
 <img src="../samples/Song.svg" alt="" width="1080" height="352"></div>
 <div class="type-choices" role="group" aria-label="Sample typeface">
-<button type="button" data-show="Song" aria-pressed="true">Song</button>
-<button type="button" data-show="Hei" aria-pressed="false">Hei</button>
-<button type="button" data-show="FangSong" aria-pressed="false">FangSong</button>
-<button type="button" data-show="WenKai" aria-pressed="false">WenKai</button>
+<button type="button" data-show="Song" aria-pressed="true"><b lang="zh-CN" class="Serif">宋体</b><span>Song</span></button>
+<button type="button" data-show="Hei" aria-pressed="false"><b lang="zh-CN" class="Sans">黑体</b><span>Hei</span></button>
+<button type="button" data-show="FangSong" aria-pressed="false"><b lang="zh-CN" class="Zhuque">仿宋</b><span>FangSong</span></button>
+<button type="button" data-show="WenKai" aria-pressed="false"><b lang="zh-CN" class="Wenkai">文楷</b><span>WenKai</span></button>
 </div></div>
 <div class="intro-info">
 <div>
@@ -52,11 +52,11 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="band work"><div class="wrap trial-grid">
 <div class="controls"><div><p class="pane-label" id="style-label">Typeface</p>
 <nav class="fonts" aria-labelledby="style-label">
-<button type="button" data-face="WenKai" class="active" aria-pressed="true"><span>WenKai</span></button>
-<button type="button" data-face="Hei" aria-pressed="false"><span>Hei</span></button>
-<button type="button" data-face="Song" aria-pressed="false"><span>Song</span></button>
-<button type="button" data-face="FangSong" aria-pressed="false"><span>FangSong</span></button>
-<button disabled><span>Kai</span><small>In development</small></button>
+<button type="button" data-face="WenKai" class="active" aria-pressed="true"><b lang="zh-CN" class="Wenkai">文楷</b><span>WenKai</span></button>
+<button type="button" data-face="Hei" aria-pressed="false"><b lang="zh-CN" class="Sans">黑体</b><span>Hei</span></button>
+<button type="button" data-face="Song" aria-pressed="false"><b lang="zh-CN" class="Serif">宋体</b><span>Song</span></button>
+<button type="button" data-face="FangSong" aria-pressed="false"><b lang="zh-CN" class="Zhuque">仿宋</b><span>FangSong</span></button>
+<button disabled><b lang="zh-CN" class="Kai">楷体</b><span>Kai</span><small>In development</small></button>
 </nav></div>
 <div class="font-size" role="group" aria-label="Font size"><label for="size">Size</label><button id="smaller" aria-label="Decrease font size">−</button><input id="size" type="range" min="16" max="88" value="32"><button id="larger" aria-label="Increase font size">+</button><output for="size" id="size-value">32 px</output></div>
 </div>
