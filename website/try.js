@@ -1,9 +1,21 @@
 const $ = s=>document.querySelector(s)
 const supportDialog=$('#support-dialog')
-$('#support-open').onclick=()=>{
+function openSupport(){
+ if(supportDialog.open)return
  supportDialog.querySelector('details').open=false
  supportDialog.showModal()
+ supportDialog.scrollTop=0
 }
+$('#support-open').onclick=openSupport
+function syncSupportLink(){
+ if(location.hash==='#support')openSupport()
+ else if(supportDialog.open)supportDialog.close()
+}
+window.addEventListener('hashchange',syncSupportLink)
+supportDialog.addEventListener('close',()=>{
+ if(location.hash==='#support')history.replaceState(history.state,'',location.href.split('#')[0])
+})
+syncSupportLink()
 supportDialog.addEventListener('click',event=>{
  if(event.target!==supportDialog)return
  const {left,right,top,bottom}=supportDialog.getBoundingClientRect()
