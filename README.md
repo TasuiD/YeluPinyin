@@ -15,25 +15,25 @@
 | 字体名称 | 英文名称 | 当前版本 | 状态 |
 |---|---|---|---|
 | 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
-| 夜鹭拼音黑 | Yelu Pinyin Hei | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
+| 夜鹭拼音黑 | Yelu Pinyin Hei | v0.201 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
 | 夜鹭拼音宋 | Yelu Pinyin Song | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
 | 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
 | 夜鹭拼音楷 | Yelu Pinyin Kai | — | 开发中 |
 
 ## 下载字体
 
-### 夜鹭拼音宋、黑、仿宋、文楷 · v0.200
-
 四款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。每个下载包都附有离线使用手册、九组实排样张和许可文件。
 
 | 字体 | 正文 | 拼音 | 下载 |
 |---|---|---|---|
 | [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
-| [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
+| [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
 | [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
 | [夜鹭拼音文楷](licenses/fonts/WenKai/NOTICE.md) | 霞鹜文楷 GB | Klee One | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 
-[发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200) · 仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文功能示例图使用文楷。
+[黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
+
+仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文功能示例图使用文楷。
 
 文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。
 

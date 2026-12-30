@@ -429,7 +429,7 @@ footer .support{grid-column:span 2}
 
 /* The title and bird specimens are outlines from the shipped fonts. */
 @font-face{font-family:YeluSong;src:url(Song.woff2?v=200) format("woff2");font-display:swap}
-@font-face{font-family:YeluHei;src:url(Hei.woff2?v=200) format("woff2");font-display:swap}
+@font-face{font-family:YeluHei;src:url(Hei.woff2?v=201) format("woff2");font-display:swap}
 @font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200) format("woff2");font-display:swap}
 textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
 .fonts [data-face]{cursor:pointer;color:var(--ink)}
