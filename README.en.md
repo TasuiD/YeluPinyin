@@ -33,7 +33,7 @@ Each download includes a Regular TrueType font covering all 8,105 characters in 
 | [Yelu Pinyin FangSong](licenses/fonts/FangSong/NOTICE.md) | Zhuque FangSong | Crimson Pro | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
 | [Yelu Pinyin WenKai](licenses/fonts/WenKai/NOTICE.md) | LXGW WenKai GB | Klee One | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 
-[Hei v0.201 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [Family v0.200 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
+[Heiti v0.201 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [Family v0.200 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
 
 **Updating WenKai?** Remove the previous version first. Both versions use the same font name and internal version number.
 
@@ -255,7 +255,7 @@ Priorities and release dates may change.
 
 ### Font licenses
 
-Yelu Pinyin [Song](licenses/fonts/Song/OFL.txt), [Hei](licenses/fonts/Hei/OFL.txt), [FangSong](licenses/fonts/FangSong/OFL.txt) and [WenKai](licenses/fonts/WenKai/OFL.txt) are licensed under the SIL Open Font License 1.1.
+[Yelu Pinyin Song](licenses/fonts/Song/OFL.txt), [Yelu Pinyin Hei](licenses/fonts/Hei/OFL.txt), [Yelu Pinyin FangSong](licenses/fonts/FangSong/OFL.txt) and [Yelu Pinyin WenKai](licenses/fonts/WenKai/OFL.txt) are licensed under the SIL Open Font License 1.1.
 
 The fonts are free for personal and commercial use. You may embed, modify and redistribute them under the terms of the license.
 
@@ -265,7 +265,7 @@ Do not sell the font files on their own. When modifying or redistributing them, 
 
 ### Type design
 
-Song, Hei and FangSong use Source Han Serif SC, Source Han Sans SC and Zhuque FangSong respectively for body text. See the source credits for [Song](licenses/fonts/Song/NOTICE.md), [Hei](licenses/fonts/Hei/NOTICE.md) and [FangSong](licenses/fonts/FangSong/NOTICE.md).
+Songti, Heiti and FangSong use Source Han Serif SC, Source Han Sans SC and Zhuque FangSong respectively for body text. See the source credits for [Songti](licenses/fonts/Song/NOTICE.md), [Heiti](licenses/fonts/Hei/NOTICE.md) and [FangSong](licenses/fonts/FangSong/NOTICE.md).
 
 The Chinese characters and basic glyphs in Yelu Pinyin WenKai come from [LXGW WenKai GB](https://github.com/lxgw/LxgwWenKaiGB) Regular 1.530 by [LXGW](https://github.com/lxgw).
 

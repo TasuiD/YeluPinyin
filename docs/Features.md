@@ -4,10 +4,10 @@
 
 | 项目 | 内容 |
 |---|---|
-| 适用字体 | 夜鹭拼音宋、黑、仿宋、文楷 |
-| 英文名称 | Yelu Pinyin Song / Hei / FangSong / WenKai |
+| 适用字体 | 夜鹭拼音宋、夜鹭拼音黑、夜鹭拼音仿宋、夜鹭拼音文楷 |
+| 英文名称 | Yelu Pinyin Song / Yelu Pinyin Hei / Yelu Pinyin FangSong / Yelu Pinyin WenKai |
 | 字重 | Regular |
-| 适用版本 | 黑 v0.201，宋、仿宋、文楷 v0.200 |
+| 适用版本 | 黑体 v0.201，宋体、仿宋、文楷 v0.200 |
 
 夜鹭拼音字体通过 OpenType 技术，为汉字自动添加汉语拼音，并提供多音字识别、手动指定读音、拼音大小写、儿化音、分词连写及拼音标点等排版功能。
 

@@ -12,7 +12,7 @@
 
 ## 字体家族
 
-宋、黑、仿宋和文楷均可在线试排，支持逐字注音与分词连写。
+宋体、黑体、仿宋和文楷均可在线试排，支持逐字注音与分词连写。
 
 | 字体名称 | 英文名称 | 当前版本 | 状态 |
 |---|---|---|---|
@@ -267,7 +267,7 @@
 
 ### 字体许可
 
-夜鹭拼音[宋](licenses/fonts/Song/OFL.txt)、[黑](licenses/fonts/Hei/OFL.txt)、[仿宋](licenses/fonts/FangSong/OFL.txt)与[文楷](licenses/fonts/WenKai/OFL.txt)均采用 SIL Open Font License 1.1。
+[夜鹭拼音宋](licenses/fonts/Song/OFL.txt)、[夜鹭拼音黑](licenses/fonts/Hei/OFL.txt)、[夜鹭拼音仿宋](licenses/fonts/FangSong/OFL.txt)与[夜鹭拼音文楷](licenses/fonts/WenKai/OFL.txt)均采用 SIL Open Font License 1.1。
 
 在遵守许可证条款的前提下，可免费用于个人及商业项目，允许嵌入、修改和再分发。
 
@@ -277,7 +277,7 @@
 
 ### 字形来源
 
-宋、黑、仿宋分别使用思源宋体 SC、思源黑体 SC、朱雀仿宋作为正文基础。各款上游来源及署名见[宋](licenses/fonts/Song/NOTICE.md)、[黑](licenses/fonts/Hei/NOTICE.md)、[仿宋](licenses/fonts/FangSong/NOTICE.md)。
+宋体、黑体、仿宋分别使用思源宋体 SC、思源黑体 SC、朱雀仿宋作为正文基础。各款上游来源及署名见[宋体](licenses/fonts/Song/NOTICE.md)、[黑体](licenses/fonts/Hei/NOTICE.md)、[仿宋](licenses/fonts/FangSong/NOTICE.md)。
 
 夜鹭拼音文楷的汉字及基础字符基于[落霞孤鹜（LXGW）](https://github.com/lxgw)开发的[霞鹜文楷 GB（LXGW WenKai GB）](https://github.com/lxgw/LxgwWenKaiGB) Regular 1.530。
 
