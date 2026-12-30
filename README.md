@@ -8,7 +8,7 @@
 
 无需额外安装注音插件，无需连接网络。
 
-**[在线试用](https://tasuid.github.io/YeluPinyin/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈)**
+**[在线试用](https://tasuid.github.io/YeluPinyin/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
 
 ## 字体家族
 
@@ -301,7 +301,7 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 ## 问题反馈
 
-**赞助入口尚未开放，现在试用和反馈就是最好的支持。**
+**使用是最好的支持，反馈是最好的帮助。**
 
 欢迎通过以下渠道交流、反馈问题及提出改进建议。
 
@@ -328,6 +328,21 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 6. 相关截图（如有）。
 
 提交反馈前，请隐去个人信息。
+
+## 赞助
+
+### 请夜鹭吃条鱼 <img src="website/heron.png" width="30" height="20" alt="">
+
+你的支持能让我花更多时间更新并维护夜鹭项目！
+
+**赞助入口尚未开放，现在试用和反馈就是最好的支持**
+
+<details open>
+<summary>赞助须知</summary>
+
+赞助完全自愿，不影响字体的获取、使用及商业授权。
+
+</details>
 
 ## 关于项目
 

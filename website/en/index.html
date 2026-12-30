@@ -9,7 +9,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" type="image/png" href="../heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=207"></head><body>
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=208"></head><body>
 <svg style="display:none"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
@@ -116,8 +116,18 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <p>Character readings come from Unicode Unihan. The project supplies the phrase rules.</p>
 </div>
 <div class="support">
-<p id="support">We’re not accepting donations yet. For now, the best way to support the project is to try the fonts and share your feedback.</p>
+<p>Try the fonts and let us know how they work for you.</p>
 <p>Share feedback on <a href="https://github.com/TasuiD/YeluPinyin/issues">GitHub Issues</a> or in QQ group <strong class="group-number">625634328</strong>.</p>
+<button id="support-open" aria-haspopup="dialog" aria-controls="support-dialog"><span id="support">Buy the heron a fish</span><img src="../heron.png" width="30" height="20" alt=""></button>
 </div>
 </div></footer>
-<script src="../theme.js?v=3"></script><script src="../cases.js?v=26"></script><script src="../headlines.js?v=202"></script><script src="../try.js?v=207"></script></body></html>
+<dialog id="support-dialog" aria-labelledby="support-title" aria-describedby="support-status">
+<form method="dialog"><h2 id="support-title">Buy the heron a fish<img src="../heron.png" width="54" height="36" alt=""></h2><button aria-label="Close donation details" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+<p>Your support helps me maintain and improve Yelu Pinyin.</p>
+<p id="support-status">We’re not accepting donations yet. For now, the best way to support the project is to try the fonts and share your feedback.</p>
+<details class="support-notes" open>
+<summary>About donations</summary>
+<p>Donations are voluntary. You can download the fonts and use them for personal and commercial projects without donating.</p>
+</details>
+</dialog>
+<script src="../theme.js?v=3"></script><script src="../cases.js?v=26"></script><script src="../headlines.js?v=202"></script><script src="../try.js?v=208"></script></body></html>
