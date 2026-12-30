@@ -12,9 +12,9 @@
 
 宋、黑、仿宋和文楷均可在线试排，支持逐字注音与分词连写。
 
-| 字体名称 | 英文名称 | 当前版本 | 开发状态 |
+| 字体名称 | 英文名称 | 当前版本 | 状态 |
 |---|---|---|---|
-| 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200-beta | 公开测试 |
+| 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 | 夜鹭拼音黑 | Yelu Pinyin Hei | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
 | 夜鹭拼音宋 | Yelu Pinyin Song | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
 | 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
@@ -22,31 +22,20 @@
 
 ## 下载字体
 
-### 夜鹭拼音宋、黑、仿宋 · v0.200
+### 夜鹭拼音宋、黑、仿宋、文楷 · v0.200
 
-三款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。每个下载包都附有离线使用手册、九组实排样张和许可文件。
+四款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。每个下载包都附有离线使用手册、九组实排样张和许可文件。
 
 | 字体 | 正文 | 拼音 | 下载 |
 |---|---|---|---|
 | [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
 | [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
 | [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+| [夜鹭拼音文楷](licenses/fonts/WenKai/NOTICE.md) | 霞鹜文楷 GB | Klee One | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 
 [发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200) · 仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文功能示例图使用文楷。
 
-### 夜鹭拼音文楷 · Yelu Pinyin WenKai
-
-| 项目 | 内容 |
-|---|---|
-| 版本 | v0.200-beta |
-| 字重 | Regular |
-| 格式 | TrueType（TTF） |
-| 汉字覆盖 | 8,105 字 |
-| 基础汉字字体 | 霞鹜文楷 GB |
-| 拼音基础字形 | Klee One |
-| 字体许可 | SIL Open Font License 1.1 |
-
-**[下载完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200-beta/YeluPinyinWenKai-v0.200-beta.zip)**
+文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。
 
 解压后，用浏览器打开根目录的 `使用手册_UserGuide.html`，即可离线查看安装方法、9 张实排样张、排错指南和指令速查表。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
 
@@ -219,20 +208,13 @@
 - 自动注音不改变原有汉字内容。
 - 支持通过文本指令调整读音及排版方式。
 
-### 排版引擎测试
+### 横排引号测试
 
-当前版本已完成以下排版引擎的功能测试。
-
-| 排版引擎 | 测试结果 |
-|---|---|
-| HarfBuzz | 927 项通过 |
-| Apple Core Text | 927 项通过 |
+在 HarfBuzz 和 Apple Core Text 中检查了横排引号的位置。每款字体均覆盖 8,105 个汉字和 6,570 组词语及连写输入，未发现引号与拼音相碰。
 
 不同操作系统、应用程序及排版引擎对 OpenType 功能的支持程度存在差异。即使使用相同的排版引擎，实际显示效果也可能受到文字分段、字体回退、行距及其他排版设置的影响。
 
 ## 已知限制
-
-夜鹭拼音字体目前处于公开测试阶段，部分功能仍在持续完善。
 
 ### 读音准确性
 

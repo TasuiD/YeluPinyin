@@ -114,7 +114,7 @@ article{padding:24px 0}
 h3{font-size:22px}
 }
 @media(max-width:510px){.wrap{width:90%}}
-@font-face{font-family:Trial;src:url(trial.ttf?v=4) format("truetype");font-display:swap}
+@font-face{font-family:Trial;src:url(WenKai.woff2?v=200) format("woff2");font-display:swap}
 
 
 textarea.ink,#view.ink{display:block;min-width:0;width:100%;padding:3px 0;resize:none;overflow:hidden;field-sizing:content;min-height:1.92em;max-height:60vh;overflow-y:auto;text-align:left;font:inherit;font-family:Trial,serif;line-height:1.92;letter-spacing:normal;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--ink);border:0;border-radius:0;background:white;cursor:text;scroll-margin-top:96px;caret-color:#111}

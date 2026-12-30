@@ -1,6 +1,6 @@
 # 夜鹭拼音文楷 · 来源与许可
 
-Yelu Pinyin WenKai Regular · v0.200-beta · `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf`
+Yelu Pinyin WenKai Regular · v0.200 · `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf`
 
 ## 字体与字形
 
