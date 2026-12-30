@@ -134,9 +134,11 @@ header{position:sticky;top:0;z-index:10;padding:0;font:500 16px/1.4 system-ui,"P
 .mast a,.mast button{min-height:44px;letter-spacing:0;padding:0;border:0}
 .mast .brand{justify-self:start;gap:8px}
 .mast strong{font:400 21px/1.4 TitleSans,sans-serif;letter-spacing:.04em}
-.mast b{font:500 17px/1.4 "Crimson Pro",serif;font-variant-caps:small-caps;letter-spacing:.02em}
+.mast b{font:500 22px/1.4 "Crimson Pro",serif;font-variant-caps:small-caps;letter-spacing:.02em}
+.mast span{font:inherit;margin:0}
+.locale-link abbr{display:none}
 .mast [role=navigation],.mast-actions{display:flex;align-items:center;gap:clamp(22px,3.6vw,60px);width:auto;order:0}
-.mast-actions{justify-self:end;gap:clamp(18px,2.6vw,44px)}
+.mast-actions{justify-self:end;gap:clamp(16px,2vw,40px)}
 .mast-actions a{gap:6px}
 .mast #theme{width:34px}
 .mast #theme svg{width:23px;height:23px}
@@ -145,7 +147,15 @@ header{position:sticky;top:0;z-index:10;padding:0;font:500 16px/1.4 system-ui,"P
 html{scroll-padding-top:76px}
 #intro{scroll-margin-top:0}
 .mast .mobile-github,#menu-toggle,#menu-toggle .close-icon{display:none}
-@media(max-width:1010px){.mast b{display:none}}
+@media(min-width:801px) and (max-width:1099px){
+ .mast [role=navigation]{gap:2.3vw}
+ .mast-actions{gap:1.6vw}
+ .mast{font-size:15px;grid-template-columns:auto 1fr auto}
+ .mast [role=navigation]{justify-self:center}
+}
+@media(min-width:801px) and (max-width:969px),(max-width:579px){
+ html[lang="zh-CN"] .mast b,html[lang="en"] .mast strong{display:none}
+}
 @media(max-width:800px){
  .mast{grid-template-columns:1fr auto;padding:0 16px;min-height:54px;font-size:15px}
  .mast [role=navigation],.mast .desktop-github{display:none}
@@ -165,6 +175,16 @@ html{scroll-padding-top:76px}
 @media(max-width:370px){
  .mast{padding-inline:10px;font-size:14px}.mast-actions{gap:10px}
  .mast strong{font-size:16px}.mast .brand{gap:0}
+}
+@media(max-width:469px){
+ .mast-actions{gap:10px}
+ .mast b span,.locale-link span{display:none}
+ .locale-link abbr{display:inline}
+}
+@media(max-width:365px){
+ html[lang="en"] .mast{padding-inline:8px}
+ html[lang="en"] .mast b{font-size:19px}
+ html[lang="en"] .mast-actions{gap:5px}
 }
 @font-face{font-family:TitleSans;src:url(labels/TitleSans.woff) format("woff");font-display:swap}
 @font-face{font-family:"Crimson Pro";src:url(labels/CrimsonPro.ttf) format("truetype");font-weight:200 900;font-display:swap}
@@ -450,3 +470,38 @@ textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
 .printed img{display:block}
 @media(prefers-reduced-motion:reduce){.caret.blink{animation:none}.type-choices::after{transition:none}}
 @media(max-width:800px){.intro-title{gap:12px}.specimen{max-width:510px}}
+
+/* Keep the Chinese specimens at their original size in the English interface. */
+html[lang="en"] .intro h1{font:500 clamp(26px,2.6vw,36px)/1.12 "Crimson Pro",serif;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+html[lang="en"] .intro-info{gap:16px}
+html[lang="en"] .type-choices{--step:min(25cqi,88px);margin-left:min(0px,calc(20px - var(--step)/2))}
+html[lang="en"] .type-choices button{font-size:clamp(12px,4.15cqi,15px)}
+html[lang="en"] .fonts button span{font-size:14px}
+html[lang="en"] .fonts button{padding:6px}
+html[lang="en"] .download-styles h3{width:calc(100% + 24px);text-wrap:balance}
+html[lang="en"] .download-styles li>span{white-space:nowrap}
+html[lang="en"] .user-guide code{word-break:keep-all}
+html[lang="en"] small.reading-notes{letter-spacing:normal}
+html[lang="en"] #support-dialog h2{white-space:normal;font:500 clamp(23px,6.5vw,32px)/1.2 "Crimson Pro",serif}
+html[lang="en"] #support-dialog h2 img{width:1.2em}
+html[lang="en"] .user-guide summary{display:list-item;text-decoration:none}
+html[lang="en"] .user-guide summary:hover{text-decoration:underline}
+html[lang="en"] .user-guide details[open] summary{font-weight:600}
+@media(min-width:801px) and (max-width:1099px){
+ html[lang="en"] .intro{padding-block:56px}
+ html[lang="en"] .intro .intro-title{align-self:center}
+ html[lang="en"] .intro .type-choices{position:relative;top:auto}
+}
+@media(min-width:985px) and (max-width:1180px),(max-width:365px){
+ html[lang="en"] .fonts{gap:4px}
+ html[lang="en"] .fonts button span{font-size:13px}
+ html[lang="en"] .fonts button{padding-inline:4px}
+}
+@media(max-width:480px){
+ html[lang="en"] .user-guide dl{display:block}
+ html[lang="en"] .user-guide dt{font-weight:600;margin-top:10px}
+ html[lang="en"] .language button{padding-inline:10px}
+ html[lang="en"] .type-choices{margin-left:0}
+ html[lang="en"] .fonts{gap:4px}
+ html[lang="en"] .fonts button{padding-inline:4px}
+}

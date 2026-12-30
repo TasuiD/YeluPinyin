@@ -1,10 +1,18 @@
+const localize=(zh,en)=>document.documentElement.lang==='en'?en:zh
+const localeLink=document.querySelector('.locale-link')
+function syncLocaleLink(){
+ localeLink.hash=location.hash
+}
+window.addEventListener('hashchange',syncLocaleLink)
+syncLocaleLink()
+
 const themeButton=document.querySelector('#theme')
 const systemDark=matchMedia('(prefers-color-scheme: dark)')
 function renderTheme(){
  const mode=document.documentElement.dataset.theme
  const dark=mode==='dark'||(mode!=='light'&&systemDark.matches)
  document.documentElement.classList.toggle('dark',dark)
- themeButton.title=dark?'切换至日间模式':'切换至夜间模式'
+ themeButton.title=dark?localize('切换至日间模式','Switch to light mode'):localize('切换至夜间模式','Switch to dark mode')
  themeButton.setAttribute('aria-label',themeButton.title)
 }
 themeButton.onclick=()=>{
@@ -22,7 +30,7 @@ const siteNav=document.querySelector('#site-nav')
 function setMenu(open){
  mast.classList.toggle('menu-open',open)
  menuToggle.setAttribute('aria-expanded',String(open))
- menuToggle.setAttribute('aria-label',open?'收起导航':'展开导航')
+ menuToggle.setAttribute('aria-label',open?localize('收起导航','Close menu'):localize('展开导航','Open menu'))
 }
 menuToggle.addEventListener('click',event=>{
  const open=!mast.classList.contains('menu-open')

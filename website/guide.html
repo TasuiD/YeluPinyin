@@ -5,15 +5,17 @@ try { document.documentElement.dataset.theme = localStorage.getItem('yelu-theme'
 document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
 </script>
 <title>夜鹭拼音 · 使用说明与许可证</title>
+<link rel="alternate" hreflang="en" href="en/guide.html">
 <link rel="icon" type="image/png" href="heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=202"></head><body>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=203"></head><body>
 <header><div class="mast">
-<a class="brand" href="./#intro"><img src="heron.png" width="48" height="32" alt=""><strong>夜鹭拼音</strong><b lang="en">Yelu Pinyin Project</b></a>
-<div id="site-nav" role="navigation" aria-label="主导航"><a href="./#intro">简介</a><a href="./#trial">试排</a><a href="./#features">功能</a><a href="guide.html" aria-current="page">使用说明</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<a class="brand" href="index.html#intro"><img src="heron.png" width="48" height="32" alt=""><strong>夜鹭拼音</strong><b lang="en">Yelu Pinyin Project</b></a>
+<div id="site-nav" role="navigation" aria-label="主导航"><a href="index.html#intro">简介</a><a href="index.html#trial">试排</a><a href="index.html#features">功能</a><a href="guide.html" aria-current="page">使用说明</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div class="mast-actions">
 <a class="desktop-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<a href="./#downloads">下载</a>
+<a href="index.html#downloads">下载</a>
+<a class="locale-link" lang="en" hreflang="en" href="en/guide.html" aria-label="English"><span>English</span><abbr>EN</abbr></a>
 <button id="theme" aria-label="切换日间与夜间模式"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
 <button type="button" id="menu-toggle" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M4 4l16 16M4 20 20 4"/></svg></button>
 </div></div></header>
@@ -27,9 +29,9 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <h1>夜鹭拼音</h1>
 <p class="guide-version">黑 v0.201　·　宋、仿宋、文楷 v0.200</p>
 <h2>下载字体</h2>
-<p>前往<a href="./#downloads">下载区</a>，选择宋、黑、仿宋或文楷。解压下载包，打开 <code>字体_fonts</code> 文件夹，找到其中的 TTF 文件。</p>
+<p>前往<a href="index.html#downloads">下载区</a>，选择宋、黑、仿宋或文楷。解压下载包，打开 <code>字体_fonts</code> 文件夹，找到其中的 TTF 文件。</p>
 <p>文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。</p>
-<p>双击解压目录中的 <code>使用手册_UserGuide.html</code>，可离线查看样张、输入指令和常见问题。</p>
+<p>解压后，双击 <code>使用手册_UserGuide.html</code> 阅读中文手册，或打开 <code>UserGuide.en.html</code> 阅读英文手册。两份手册均可离线查看样张、输入指令和常见问题。已安装字体的用户可<a href="YeluPinyin-Guides.zip" download>单独下载四款字体的中英文手册</a>。</p>
 <h2>安装字体</h2>
 <dl>
 <dt>Windows</dt><dd>右键单击字体文件，选择「安装」。</dd>
@@ -332,46 +334,7 @@ authorization of the copyright holder.
 
 除本声明所载情形外，未经版权持有人事先书面授权，不得将其姓名或名称用于广告，或以其他方式推广这些数据文件或软件的销售、使用或其他交易。</pre></div></div>
 </article>
-<p class="guide-end"><a href="./#downloads">返回下载区</a></p>
+<p class="guide-end"><a href="index.html#downloads">返回下载区</a></p>
 </div>
 </main>
-<script src="theme.js?v=2"></script><script>
-const tabs=Array.from(document.querySelectorAll('.guide-menu [role=tab]'))
-function selectGuide(){
- const active=location.hash==='#license'?tabs[1]:tabs[0]
- for(const tab of tabs){
-  const selected=tab===active
-  tab.setAttribute('aria-selected',String(selected))
-  tab.tabIndex=selected?0:-1
-  document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected
- }
- window.scrollTo(0,0)
-}
-tabs.forEach((tab,i)=>{
- tab.onclick=()=>{
-  const hash='#'+tab.id.slice(4)
-  if(location.hash!==hash)history.pushState(null,'',hash)
-  selectGuide()
- }
- tab.onkeydown=e=>{
-  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
-  e.preventDefault()
-  const next=tabs[e.key==='Home'?0:e.key==='End'?1:1-i]
-  next.focus()
-  next.click()
- }
-})
-window.addEventListener('hashchange',selectGuide)
-selectGuide()
-document.querySelectorAll('.language').forEach(group=>{
- const buttons=group.querySelectorAll('button')
- group.addEventListener('click',event=>{
-  if(!event.target.matches('button'))return
-  for(const button of buttons){
-   const selected=button===event.target
-   button.setAttribute('aria-pressed',String(selected))
-   document.getElementById(button.getAttribute('aria-controls')).hidden=!selected
-  }
- })
-})
-</script></body></html>
+<script src="theme.js?v=3"></script><script src="guide.js"></script></body></html>

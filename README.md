@@ -6,7 +6,7 @@
 
 无需额外安装注音插件，无需连接网络。
 
-**[在线试用](https://tasuid.github.io/YeluPinyin/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
+**[在线试用](https://tasuid.github.io/YeluPinyin/) · [English website](https://tasuid.github.io/YeluPinyin/en/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
 
 ## 字体家族
 
@@ -22,7 +22,7 @@
 
 ## 下载字体
 
-四款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。每个下载包都附有离线使用手册、九组实排样张和许可文件。
+四款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。下列下载包均附中英文离线手册、九组实排样张和许可文件。
 
 | 字体 | 正文 | 拼音 | 下载 |
 |---|---|---|---|
@@ -37,7 +37,9 @@
 
 文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。
 
-解压后，用浏览器打开根目录的 `使用手册_UserGuide.html`，即可离线查看安装方法、9 张实排样张、排错指南和指令速查表。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
+解压后，打开 `README.txt` 快速入门。中文手册为 `使用手册_UserGuide.html`，英文手册为 `UserGuide.en.html`。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
+
+Open `UserGuide.en.html` in the unzipped folder for installation steps, examples and troubleshooting. You can also [read the guide online](https://tasuid.github.io/YeluPinyin/en/guide.html) or [download the guides for all four fonts](https://tasuid.github.io/YeluPinyin/YeluPinyin-Guides.zip).
 
 分发字体时，请一并保留版权声明和许可证。
 

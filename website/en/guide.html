@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('yelu-theme') || 'auto' } catch {}
+document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+</script>
+<title>User guide and licenses · Yelu Pinyin</title>
+<meta name="description" content="Install Yelu Pinyin, choose readings, set word boundaries and check licenses for all four fonts.">
+<link rel="alternate" hreflang="zh-CN" href="../guide.html">
+<link rel="icon" type="image/png" href="../heron.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=203"></head><body>
+<header><div class="mast">
+<a class="brand" href="index.html#intro"><img src="../heron.png" width="48" height="32" alt=""><strong lang="zh-CN">夜鹭拼音</strong><b lang="en">Yelu Pinyin<span> Project</span></b></a>
+<div id="site-nav" role="navigation" aria-label="Main navigation"><a href="index.html#intro">About</a><a href="index.html#trial">Try it</a><a href="index.html#features">Features</a><a href="guide.html" aria-current="page">Guide</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="mast-actions">
+<a class="desktop-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="index.html#downloads">Download</a>
+<a class="locale-link" lang="zh-CN" hreflang="zh-CN" href="../guide.html">中文</a>
+<button id="theme" aria-label="Toggle light and dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+<button type="button" id="menu-toggle" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M4 4l16 16M4 20 20 4"/></svg></button>
+</div></div></header>
+<main class="wrap user-guide">
+<div class="guide-menu" role="tablist" aria-label="Guide sections" aria-orientation="vertical">
+<button role="tab" id="tab-usage" aria-controls="panel-usage">User guide</button>
+<button role="tab" id="tab-license" aria-controls="panel-license">Licenses</button>
+</div>
+<div class="guide-content">
+<article id="panel-usage" role="tabpanel" aria-labelledby="tab-usage" tabindex="0">
+<h1>Yelu Pinyin</h1>
+<p class="guide-version">Hei v0.201 · Song, FangSong and WenKai v0.200</p>
+<h2>Download a font</h2>
+<p>Choose Song, Hei, FangSong or WenKai in the <a href="index.html#downloads">downloads section</a>. Unzip the file and open the <code>字体_fonts</code> folder to find the TTF file.</p>
+<p><strong>Updating WenKai?</strong> Remove the previous version first. Both versions use the same font name and internal version number.</p>
+<p>Each font download includes two offline guides. Open <code>UserGuide.en.html</code> for English or <code>使用手册_UserGuide.html</code> for Chinese. If you already have the fonts, you can <a href="../YeluPinyin-Guides.zip" download>download just the guides for all four fonts</a>.</p>
+<h2>Install the font</h2>
+<dl>
+<dt>Windows</dt><dd>Right-click the TTF file and choose <strong>Install</strong>.</dd>
+<dt>macOS</dt><dd>Double-click the TTF file and click <strong>Install</strong> in the Font Book preview.</dd>
+</dl>
+<p>If your writing or design app is open, quit and reopen it after installation.</p>
+<h2>Show pinyin above each character</h2>
+<p>Type or paste Chinese text into an app that supports OpenType. Select the text and choose the font you installed, such as <strong>Yelu Pinyin Song</strong> (<span lang="zh-CN">夜鹭拼音宋</span>). Pinyin appears above the characters automatically.</p>
+<p>Try <code lang="zh-CN">银行行长，步行上班。</code> Look for <em>háng</em> above <span lang="zh-CN">行</span> in <span lang="zh-CN">银行</span> (bank) and <em>xíng</em> in <span lang="zh-CN">步行</span> (walk).</p>
+<h2>Choose a pronunciation</h2>
+<p>The font uses built-in phrase rules to choose a reading. To override it, type a period <code>.</code> immediately after the character, followed by the pinyin syllable and a tone number. Use an English keyboard and leave no spaces.</p>
+<dl>
+<dt>Reading</dt><dd>Type <code lang="zh-CN">龟.jun1裂</code> to give <span lang="zh-CN">龟</span> the reading <em>jūn</em>.</dd>
+<dt>Tones</dt><dd>Use <code>1 2 3 4</code> for the four tones and <code>0</code> for the neutral tone, as in <code lang="zh-CN">吗.ma0</code>.</dd>
+<dt>Typing ü</dt><dd>Use <code>v</code> for ü, as in <code lang="zh-CN">绿.lv4色</code>.</dd>
+<dt>Capitals</dt><dd>Type <code lang="zh-CN">北.Bei3京</code> to show <em>Běi</em> above <span lang="zh-CN">北</span>.</dd>
+<dt>Erhua</dt><dd>Type <code lang="zh-CN">花儿.r</code> to add an <em>r</em> to the preceding syllable while keeping the character <span lang="zh-CN">儿</span>. This also works within a phrase, as in <code lang="zh-CN">一会儿.r见</code>.</dd>
+</dl>
+<h2>Join syllables by word</h2>
+<p>Type a forward slash <code>/</code> at the end of each word. The font joins the pinyin syllables within each word and adds space between words.</p>
+<p><code lang="zh-CN"><span style="white-space:nowrap">温故/而/知新/，</span><wbr><span style="white-space:nowrap">可以/为.wei2/师/矣/。</span></code></p>
+<p><strong>Line breaks.</strong> A slash marks the end of a word. Your app may still split the word across two lines, breaking up the pinyin. Check both sides of each line break. If needed, insert a manual line break after a slash.</p>
+<p>Pinyin punctuation works only when you mark word boundaries. The font adds an apostrophe where needed, as in <code lang="zh-CN" style="white-space:nowrap">烧鹅/</code>. Use <code lang="zh-CN" style="white-space:nowrap">豆腐.·/</code> to mark a neutral tone with a dot and <code lang="zh-CN" style="white-space:nowrap">中.-小学/</code> to insert a hyphen.</p>
+<h2>Check the layout and readings</h2>
+<p>If the pinyin gets cut off or overlaps the line above, increase the line spacing. If you see periods, tone numbers or slashes, apply the same Yelu Pinyin font to the characters and commands. Check for extra spaces and full-width punctuation or digits.</p>
+<p>Commands stay in the document. They may reappear if you change fonts or use an app that lacks the required OpenType support. Keep a separate copy of the original text without commands.</p>
+<p>Before teaching or publishing, check the readings in context, especially characters with multiple readings, neutral tones and pronunciation changes in connected speech. After exporting to PDF, check the pinyin, line breaks and punctuation again.</p>
+<h2>Frequently asked questions</h2>
+<details>
+<summary>Why can’t I find the font after installing it?</summary>
+<p>Restart your app and search its font menu for “Yelu Pinyin” or “<span lang="zh-CN">夜鹭拼音</span>”.</p>
+</details>
+<details>
+<summary>Why do some characters have no pinyin?</summary>
+<p>The fonts cover all 8,105 characters in the <em>Table of General Standard Chinese Characters</em>. Characters outside this set may appear without pinyin.</p>
+</details>
+<details>
+<summary>Why did the font choose the wrong reading?</summary>
+<p>The built-in rules cover a limited set of phrases and contexts. You can override the reading manually. We also welcome reports of incorrect readings.</p>
+</details>
+<details>
+<summary>Why can I still see letters, digits or slashes?</summary>
+<p>Check the command format, apply the same font to the characters and commands, and make sure your app supports the required OpenType features.</p>
+</details>
+<details>
+<summary>Why is the pinyin cut off or overlapping the line above?</summary>
+<p>Pinyin needs extra vertical space. Increase the line spacing, especially if your app uses a fixed line height.</p>
+</details>
+<details>
+<summary>Why does a word split across lines?</summary>
+<p>Your app may wrap text in the middle of a word, separating its pinyin syllables. Try inserting a line break just after the slash at the end of the previous word.</p>
+</details>
+<details>
+<summary>Can I copy text with pinyin into another app?</summary>
+<p>Yes. The clipboard carries the Chinese characters and any commands. The font generates the pinyin, so you’ll need the same font installed and selected in the other app to see it.</p>
+</details>
+<details>
+<summary>Can I use these fonts in commercial publications?</summary>
+<p>Yes. All four released fonts are free for personal and commercial use under the SIL Open Font License 1.1. See the <a href="#license">license terms</a>.</p>
+</details>
+<details>
+<summary>How can I report a problem?</summary>
+<p>Report a problem on <a href="https://github.com/TasuiD/YeluPinyin/issues">GitHub Issues</a> or in QQ group <strong class="group-number">625634328</strong>. If possible, include the original text, a screenshot, the font version and the app you used. For a pronunciation error, please include the reading you expected.</p>
+</details>
+</article>
+<article id="panel-license" role="tabpanel" aria-labelledby="tab-license" tabindex="0" hidden>
+<h2>Licenses</h2>
+<h3>Fonts</h3>
+<p>All four released fonts are free for personal and commercial use under the SIL Open Font License 1.1. Teaching materials, books and images you make with them do not have to use the same license.</p>
+<p>For credits and the full license for each font, follow the links below or open <code>许可证_licenses</code> in your download. The license viewer below shows the WenKai license.</p>
+<ul><li><a href="../licenses/Song/OFL.txt">Yelu Pinyin Song</a> uses Source Han Serif SC and Source Serif 4.</li>
+<li><a href="../licenses/Hei/OFL.txt">Yelu Pinyin Hei</a> uses Source Han Sans SC.</li>
+<li><a href="../licenses/FangSong/OFL.txt">Yelu Pinyin FangSong</a> uses Zhuque FangSong and Crimson Pro.</li></ul>
+<p><a href="../licenses/WenKai/OFL.txt">Yelu Pinyin WenKai</a> uses Chinese characters and other basic glyphs from <a href="https://github.com/lxgw/LxgwWenKaiGB/tree/20aa2b45ba613e011f101f767ea11395577bf8af">LXGW WenKai GB Regular 1.530</a>. Dray Zhang adapted the Latin letters of <a href="https://github.com/fontworks-fonts/Klee">Klee One</a> for pinyin, adjusting their outlines, proportions and placement, and added OpenType layout features.</p>
+<p>Do not sell the font files on their own. Include the copyright notices and license text when redistributing them. If you release a modified version, follow the Reserved Font Name provisions. This project reserves the names “<span lang="zh-CN">夜鹭</span>”, “<span lang="zh-Hant">夜鷺</span>” and “Yelu”.</p>
+<div class="license-reader" id="ofl">
+<div class="language" role="group" aria-label="Font license language">
+<button type="button" aria-pressed="true" aria-controls="ofl-en">Original</button>
+<button type="button" aria-pressed="false" aria-controls="ofl-zh">Chinese translation</button>
+</div>
+<pre id="ofl-en" lang="en">Copyright 2026 Dray Zhang, for modifications to Klee One Latin letterforms for Pinyin and contributions to YELU font engineering, with Reserved Font Names &#x27;夜鹭&#x27;, &#x27;夜鷺&#x27; and &#x27;Yelu&#x27;.
+Copyright 2022-2026 LXGW (https://github.com/lxgw/LxgwWenKaiGB), with Reserved Font Name &#x27;霞鹜&#x27;, &#x27;霞鶩&#x27;, &#x27;落霞孤鹜&#x27;, &#x27;落霞孤鶩&#x27; and &#x27;LXGW&#x27;. [ADDITIONAL PERMISSION] The Reserved Font Names &#x27;霞鹜&#x27;, &#x27;霞鶩&#x27;, &#x27;落霞孤鹜&#x27;, &#x27;落霞孤鶩&#x27; and &#x27;LXGW&#x27; may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,&#32;
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+<div id="ofl-zh" lang="zh-CN" hidden><p>中文译文仅供参考，授权条款以英文原文为准。 术语参考<a href="https://www.maoken.com/ofl" target="_blank" rel="noopener">猫啃网译文</a>。</p>
+<pre>版权声明
+
+© 2026 Dray Zhang。版权涵盖为汉语拼音排版对 Klee One 拉丁字形所作的修改，以及对 YELU 字体工程的贡献。保留字体名称为「夜鹭」「夜鷺」和「Yelu」。
+
+© 2022–2026 LXGW（https://github.com/lxgw/LxgwWenKaiGB）。保留字体名称为「霞鹜」「霞鶩」「落霞孤鹜」「落霞孤鶩」和「LXGW」。
+
+附加许可
+以下修改版本可继续使用上述 LXGW 保留字体名称：从原始版本重新编译且未改动字体软件源代码的版本，或仅为网页字体传送而制作的子集或转换格式的版本（例如 WOFF／WOFF2）。前提是不得以可安装的桌面字体形式提供这些修改版本（例如在 Google Fonts 等主流平台或由个人账号 @lxgw 管理的其他网页字体平台上提供网页字体。其他网页字体平台请事先联系 @lxgw）。
+
+© 2020 Klee 项目作者（https://github.com/fontworks-fonts/Klee）。
+
+本字体软件依据 SIL 开源字体许可证 1.1 版授权。许可证全文如下，亦可在 https://openfontlicense.org 查阅许可证及常见问题。
+
+SIL 开源字体许可证 1.1 版 · 2007 年 2 月 26 日
+
+前言
+
+开源字体许可证（OFL）旨在推动全球合作字体项目的发展，支持学术界和语言社群的字体创作，并为人们共同分享和改进字体提供自由、开放的框架。
+
+只要不单独出售字体，OFL 允许自由使用、研究、修改和再分发获授权的字体。字体及其衍生作品可以与任何软件捆绑、嵌入、再分发或一同销售，前提是衍生作品不使用任何保留名称。字体及其衍生作品不得依据其他许可证发布。字体必须沿用本许可证的要求，不适用于使用这些字体或其衍生作品创作的任何文档。
+
+定义
+
+「字体软件」指版权持有人依据本许可证发布并明确标明适用本许可证的一组文件，可包括源文件、构建脚本和文档。
+
+「保留字体名称」指版权声明之后明确列为保留名称的任何名称。
+
+「原始版本」指版权持有人分发的字体软件各组成部分的集合。
+
+「修改版本」指通过增添、删除或替换原始版本中任何组成部分的全部或一部分，改变格式，或将字体软件移植到新环境而产生的任何衍生版本。
+
+「作者」指对字体软件作出贡献的设计师、工程师、程序员、技术文档撰写者或其他人员。
+
+许可与条件
+
+任何取得字体软件副本的人均获免费许可，可使用、研究、复制、合并、嵌入、修改、再分发及销售经修改或未经修改的字体软件副本，但须遵守以下条件。
+
+1. 无论是原始版本还是修改版本，均不得单独出售字体软件或其任何组成部分。
+
+2. 可以将字体软件的原始版本或修改版本与任何软件捆绑、再分发或一同销售，但每份副本都必须附有上述版权声明和本许可证。可将两者放在独立的文本文件、可供人阅读的文件头，或文本或二进制文件中恰当的机器可读元数据字段内，前提是用户能够方便地查看这些字段。
+
+3. 未经相应版权持有人明确书面许可，字体软件的修改版本不得使用保留字体名称。此限制仅适用于向用户显示的主要字体名称。
+
+4. 不得使用字体软件版权持有人或作者的姓名或名称来推广、背书或宣传任何修改版本。为感谢其贡献而提及其姓名或名称，或已获得其明确书面许可的情形除外。
+
+5. 字体软件无论是否修改、无论整体或部分，都必须完全依据本许可证分发，不得依据任何其他许可证分发。字体必须沿用本许可证的要求，不适用于使用字体软件创作的任何文档。
+
+终止
+
+如未满足以上任何一项条件，本许可证即告失效。
+
+免责声明
+
+字体软件按现状提供，不附带任何明示或默示的保证，包括但不限于对适销性、特定用途适用性，以及不侵犯版权、专利权、商标权或其他权利的保证。对于因使用、无法使用字体软件或以其他方式处理字体软件而引起的任何索赔、损害或其他责任，包括任何一般、特殊、间接、附带或后果性损害，无论基于合同、侵权或其他事由，版权持有人在任何情况下均不承担责任。</pre></div></div>
+<h3>Pronunciation data</h3>
+<p>The default reading for each of the 8,105 characters comes from the first entry in the <code>kMandarin</code> field of <a href="https://www.unicode.org/reports/tr38/#kMandarin">Unicode Unihan</a> 18.0.0. The Unicode data is available under the <a href="../Unicode-LICENSE.txt">Unicode License v3</a>.</p>
+<p>The Yelu Pinyin project also wrote 1,041 phrase rules to select readings in context.</p>
+<div class="license-reader" id="unicode">
+<div class="language" role="group" aria-label="Pronunciation data license language">
+<button type="button" aria-pressed="true" aria-controls="unicode-en">Original</button>
+<button type="button" aria-pressed="false" aria-controls="unicode-zh">Chinese translation</button>
+</div>
+<pre id="unicode-en" lang="en">UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the &quot;Data Files&quot;) or
+software and any associated documentation (the &quot;Software&quot;) to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+</pre>
+<div id="unicode-zh" lang="zh-CN" hidden><p>中文译文仅供参考，授权条款以英文原文为准。</p>
+<pre>Unicode 许可证第 3 版
+
+版权与许可声明
+
+版权所有 © 1991–2026 Unicode, Inc.
+
+用户须知
+
+请仔细阅读以下法律协议。下载、安装、复制或以其他方式使用数据文件或软件，即表示你明确接受本协议的全部条款和条件，并同意受其约束。如不同意，请勿下载、安装、复制、分发或使用数据文件或软件。
+
+任何取得数据文件及相关文档（以下简称「数据文件」）或软件及相关文档（以下简称「软件」）副本的人，均获免费许可，可不受限制地处理数据文件或软件，包括但不限于使用、复制、修改、合并、发布、分发或销售数据文件或软件副本，并可允许获得数据文件或软件的人从事上述活动，但须满足以下任一条件。
+
+（a）所有数据文件或软件副本均附有本版权与许可声明。
+
+（b）相关文档载有本版权与许可声明。
+
+数据文件和软件按现状提供，不附带任何明示或默示的保证，包括但不限于对适销性、特定用途适用性及不侵犯第三方权利的保证。
+
+对于因数据文件或软件的使用或运行而引起或与之相关的任何索赔，任何特殊、间接或后果性损害，或因使用受阻、数据丢失或利润损失所造成的任何损害，无论基于合同、过失或其他侵权事由，本声明所列的版权持有人在任何情况下均不承担责任。
+
+除本声明所载情形外，未经版权持有人事先书面授权，不得将其姓名或名称用于广告，或以其他方式推广这些数据文件或软件的销售、使用或其他交易。</pre></div></div>
+</article>
+<p class="guide-end"><a href="index.html#downloads">Back to downloads</a></p>
+</div>
+</main>
+<script src="../theme.js?v=3"></script><script src="../guide.js"></script></body></html>

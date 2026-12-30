@@ -13,7 +13,10 @@ function syncSupportLink(){
 }
 window.addEventListener('hashchange',syncSupportLink)
 supportDialog.addEventListener('close',()=>{
- if(location.hash==='#support')history.replaceState(history.state,'',location.href.split('#')[0])
+ if(location.hash==='#support'){
+  history.replaceState(history.state,'',location.href.split('#')[0])
+  syncLocaleLink()
+ }
 })
 syncSupportLink()
 supportDialog.addEventListener('click',event=>{
@@ -32,7 +35,7 @@ document.querySelectorAll('.download-styles .bird').forEach((bird,index)=>{
  const tip=document.createElement('span')
  tip.id='bird-tip-'+index
  tip.setAttribute('role','tooltip')
- tip.textContent='其实我是夜师傅哒'
+ tip.textContent=localize('其实我是夜师傅哒','Surprise! I’m a night heron in disguise.')
  bird.tabIndex=0
  bird.setAttribute('aria-describedby',tip.id)
  bird.append(tip)
@@ -77,7 +80,8 @@ function atomicDelete(el,e){
  }
 }
 function editor(el,text){
- el.spellcheck=false; el.autocapitalize='off';el.autocomplete='off';el.placeholder=el===view?'在这里输入汉字':'输入汉字'
+ el.spellcheck=false; el.autocapitalize='off';el.autocomplete='off'
+ el.placeholder=el===view?localize('在这里输入汉字','Type Chinese here'):localize('输入汉字','Type Chinese')
  change(el,text,0)
  el.addEventListener('beforeinput',e=>atomicDelete(el,e))
  el.addEventListener('input',e=>{if(!e.isComposing)change(el,decode(el.value));else resize(el)})
@@ -91,11 +95,26 @@ function editor(el,text){
   e.preventDefault();el.setRangeText('');change(el,decode(el.value))
  })
 }
-editor(view,'孤帆远影碧空尽，\n唯/见/长江/天际/流/。')
+// Pass the trial to the other language in this tab without putting text in a URL.
+const trialKey='yelu-language-switch'
+let previousTrial
+try{
+ const saved=sessionStorage.getItem(trialKey)
+ sessionStorage.removeItem(trialKey)
+ if(saved)previousTrial=JSON.parse(saved)
+}catch{}
+editor(view,previousTrial?.text??'孤帆远影碧空尽，\n唯/见/长江/天际/流/。')
 function readSource(){change(view,sourceInput.value)}
 sourceInput.addEventListener('input',e=>{if(!e.isComposing)readSource()})
 sourceInput.addEventListener('compositionend',readSource)
 const slider=$('#size')
+let chosenSize=previousTrial?.size
+// Leave room for both full lines of the poem, including the final punctuation.
+function initialSize(){
+ const style=getComputedStyle(view)
+ const room=view.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+ return Math.min(32,Math.floor(room/10))
+}
 function fit(){
  const size=Number(slider.value)
  $('#size-value').value=size+' px'
@@ -104,18 +123,21 @@ function fit(){
  $('#stage').style.setProperty('--fs',size+'px')
  resize(view)
 }
-slider.oninput=fit
-$('#smaller').onclick=()=>{slider.stepDown(4);fit()}
-$('#larger').onclick=()=>{slider.stepUp(4);fit()}
+slider.value=chosenSize??initialSize()
+function setSize(){chosenSize=slider.value;fit()}
+slider.oninput=setSize
+$('#smaller').onclick=()=>{slider.stepDown(4);setSize()}
+$('#larger').onclick=()=>{slider.stepUp(4);setSize()}
 fit()
 function createPair(parent,title,text){
  const pair=document.createElement('div')
  pair.className='example'
- pair.innerHTML='<textarea rows="1" class="ink"></textarea><textarea class="raw" spellcheck="false" autocapitalize="off" autocomplete="off" rows="1" placeholder="输入汉字和拼音音节"></textarea>'
+ pair.innerHTML='<textarea lang="zh-CN" rows="1" class="ink"></textarea><textarea lang="zh-CN" class="raw" spellcheck="false" autocapitalize="off" autocomplete="off" rows="1"></textarea>'
  const el=pair.querySelector('.ink')
- el.setAttribute('aria-label',title+'，显示效果')
+ el.setAttribute('aria-label',title+localize('，显示效果',', preview'))
  const raw=el.raw=pair.querySelector('.raw')
- raw.setAttribute('aria-label',title+'，实际输入')
+ raw.placeholder=localize('输入汉字和拼音音节','Type characters and commands')
+ raw.setAttribute('aria-label',title+localize('，实际输入',', source text'))
  parent.append(pair)
  editor(el,text)
  const syncRaw=()=>change(el,raw.value,0)
@@ -132,20 +154,16 @@ function feature(parent,[title,desc,text],level='h3'){
  return block
 }
 const casesRoot=$('#cases')
-const [automatic,manual,capital,erhua,words,punctuation]=examples
 const autoSection=feature(casesRoot,automatic)
 autoSection.className='automatic'
 autoSection.querySelector('.caption').append($('#reading-notes').content.cloneNode(true))
 const guide=document.createElement('section')
 guide.className='manual'
 guide.setAttribute('aria-labelledby','manual-title')
-guide.innerHTML='<div class="manual-intro"><h3 id="manual-title">指定读音</h3><p>在汉字后依次输入半角句点、拼音音节和声调数字，中间不加空格。指定的读音优先于自动注音。</p></div>'
+guide.innerHTML='<div class="manual-intro"><h3 id="manual-title"></h3><p></p></div>'
+guide.querySelector('h3').textContent=manual[0]
+guide.querySelector('p').textContent=manual[1]
 casesRoot.append(guide)
-const lessons=[
- ['多音字选音','同一个汉字在不同词语中的读音可分别指定。',manual[2]],
- [syllables[0][0],'1、2、3、4 分别表示阴平、阳平、上声和去声，0 表示轻声。',syllables[0][1]],
- [syllables[1][0],'输入时，用英文字母 v 代替 ü。',syllables[1][1]]
-]
 lessons.forEach(([title,desc,text])=>{
  const part=document.createElement('div')
  part.className='lesson'
@@ -166,7 +184,7 @@ casesRoot.append(joined)
 const wordsBlock=feature(joined,words)
 const wrapNote=document.createElement('small')
 wrapNote.className='reading-notes'
-wrapNote.textContent='若换行拆开词语，请在词尾斜杠后手动换行。'
+wrapNote.textContent=localize('若换行拆开词语，请在词尾斜杠后手动换行。','If a word splits across lines, insert a line break after the preceding slash.')
 wordsBlock.querySelector('.caption').append(wrapNote)
 joined.querySelector('h3').id='joined-title'
 feature(joined,punctuation,'h4')
@@ -186,7 +204,11 @@ function fitExamples(){
   field.style.removeProperty('overflow-y')
  })
 }
-function reflow(){resize(view);fitExamples()}
+function reflow(){
+ if(!chosenSize){slider.value=initialSize();fit()}
+ else resize(view)
+ fitExamples()
+}
 fitExamples()
 window.addEventListener('resize',reflow)
 
@@ -295,7 +317,7 @@ async function selectFace(key){
  const status=$('#font-status')
  status.textContent=''
  $('#error').hidden=true
- const pending=setTimeout(()=>{if(request===selection)status.textContent='正在载入'+label+'…'},300)
+ const pending=setTimeout(()=>{if(request===selection)status.textContent=localize('正在载入','Loading ')+label+'…'},300)
  try{
   const loaded=await document.fonts.load('32px '+family,'银行')
   if(request!==selection)return
@@ -305,7 +327,7 @@ async function selectFace(key){
    b.classList.toggle('active',b===button)
    b.setAttribute('aria-pressed',String(b===button))
   })
-  $('#paper').setAttribute('aria-label',label+'试排')
+  $('#paper').setAttribute('aria-label',label+localize('试排',' preview'))
   reflow()
  }catch{
   if(request===selection)$('#error').hidden=false
@@ -319,4 +341,11 @@ faceButtons.forEach(button=>button.onclick=()=>{
  showHeadline(button.dataset.face)
  selectFace(button.dataset.face)
 })
-selectFace('WenKai')
+selectFace(faceButtons.find(b=>b.dataset.face===previousTrial?.face)?.dataset.face??'WenKai')
+localeLink.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+ const face=$('.fonts .active').dataset.face
+ try{
+  sessionStorage.setItem(trialKey,JSON.stringify({text:sourceInput.value,face,size:chosenSize}))
+ }catch{}
+})

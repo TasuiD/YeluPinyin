@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('yelu-theme') || 'auto' } catch {}
+document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+</script>
+<title>Yelu Pinyin · Chinese fonts with built-in pinyin</title>
+<meta name="description" content="Try four free Chinese fonts that put Mandarin pinyin above each character. Edit readings, join syllables by word and download the fonts for offline use.">
+<link rel="alternate" hreflang="zh-CN" href="../index.html">
+<link rel="icon" type="image/png" href="../heron.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=203"></head><body>
+<svg style="display:none"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
+
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</defs></svg>
+
+<header><div class="mast">
+<a class="brand" href="#intro"><img src="../heron.png" width="48" height="32" alt=""><strong lang="zh-CN">夜鹭拼音</strong><b lang="en">Yelu Pinyin<span> Project</span></b></a>
+<div id="site-nav" role="navigation" aria-label="Main navigation"><a href="#intro">About</a><a href="#trial">Try it</a><a href="#features">Features</a><a href="guide.html">Guide</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="mast-actions">
+<a class="desktop-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#downloads">Download</a>
+<a class="locale-link" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+<button id="theme" aria-label="Toggle light and dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+<button type="button" id="menu-toggle" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M4 4l16 16M4 20 20 4"/></svg></button>
+</div></div></header>
+<main id="intro">
+<div class="intro wrap">
+<div class="intro-title" role="region" aria-label="Font samples" aria-roledescription="carousel">
+<div class="specimen" role="img" lang="zh-CN" aria-label="用字体实现汉语拼音的规范排版">
+<img src="../samples/Song.svg" alt="" width="1080" height="352"></div>
+<div class="type-choices" role="group" aria-label="Sample typeface">
+<button type="button" data-show="Song" aria-pressed="true">Song</button>
+<button type="button" data-show="Hei" aria-pressed="false">Hei</button>
+<button type="button" data-show="FangSong" aria-pressed="false">FangSong</button>
+<button type="button" data-show="WenKai" aria-pressed="false">WenKai</button>
+</div></div>
+<div class="intro-info">
+<div>
+<h1>Chinese fonts with built-in pinyin</h1>
+<p class="copy">Type Chinese to see pinyin above each character. You can change readings, set tones and join syllables by word. All four fonts work offline in compatible OpenType apps.</p>
+</div>
+<div class="download">
+<a href="#downloads">Download fonts<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</div></div>
+</div>
+
+<div class="band" id="trial"><div class="wrap trial-heading"><h2>Try the fonts</h2></div></div>
+<div class="band work"><div class="wrap trial-grid">
+<div class="controls"><div><p class="pane-label" id="style-label">Typeface</p>
+<nav class="fonts" aria-labelledby="style-label">
+<button type="button" data-face="WenKai" class="active" aria-pressed="true"><span>WenKai</span></button>
+<button type="button" data-face="Hei" aria-pressed="false"><span>Hei</span></button>
+<button type="button" data-face="Song" aria-pressed="false"><span>Song</span></button>
+<button type="button" data-face="FangSong" aria-pressed="false"><span>FangSong</span></button>
+<button disabled><span>Kai</span><small>In development</small></button>
+</nav></div>
+<div class="font-size" role="group" aria-label="Font size"><label for="size">Size</label><button id="smaller" aria-label="Decrease font size">−</button><input id="size" type="range" min="16" max="88" value="32"><button id="larger" aria-label="Increase font size">+</button><output for="size" id="size-value">32 px</output></div>
+</div>
+<section id="paper" aria-label="WenKai preview">
+<div id="font-status" role="status" aria-live="polite"></div>
+<div id="error" role="alert" hidden>Couldn’t display pinyin. Reload the page or try another browser.</div>
+<label class="pane-label" for="view">Preview</label><div id="stage"><textarea class="ink" id="view" lang="zh-CN" aria-describedby="trial-tip" rows="4"></textarea></div>
+</section>
+<div class="source-pane"><label class="pane-label" for="source">Source text</label><textarea id="source" lang="zh-CN" aria-describedby="trial-tip" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste Chinese text"></textarea></div>
+<p class="trial-tip" id="trial-tip">Edit either box to update both. Try adding a slash (/) after a word to join its syllables.</p>
+<details class="display-note"><summary>Why your preview may look different</summary>
+<p>Spacing and line breaks may vary with your operating system, text layout engine and app’s OpenType support.</p></details>
+</div></div>
+
+<div class="wrap details" id="features"><div class="title"><h2>Features</h2></div>
+<div id="cases"></div>
+<template id="reading-notes">
+<details class="reading-notes">
+<summary>Reading sources and license</summary>
+<p>The default reading for each of the 8,105 characters comes from the first entry in Unicode Unihan’s kMandarin field. The data is available under the <a href="../Unicode-LICENSE.txt">Unicode License v3</a>.</p>
+<p>The Yelu Pinyin project wrote 1,041 phrase rules to handle characters with multiple readings.</p>
+<p>Pronunciation changes in connected speech have yet to be systematically checked. Review the readings in context.</p>
+</details>
+</template>
+</div>
+
+<section id="downloads" aria-labelledby="downloads-title" tabindex="-1">
+<div class="trial-notices" role="note" aria-label="Pronunciation accuracy"><div class="wrap">
+<div class="warn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4a2 2 0 0 1 3.4 0l8.1 14a2 2 0 0 1-1.7 3H3.9a2 2 0 0 1-1.7-3zM12 9v5m0 3v.2"/></svg><span>Automatic readings can be wrong, especially in unfamiliar phrases. Check the pinyin in context before teaching or publishing.</span></div>
+</div></div>
+<div class="wrap details">
+<div class="title"><h2 id="downloads-title">Download fonts</h2></div>
+<ul class="trial-grid download-styles" aria-label="Available fonts">
+<li><h3>Yelu Pinyin WenKai</h3><p lang="zh-CN">夜鹭拼音文楷</p><div class="bird printed"><img src="../samples/WenKai-bird.svg?v=201" alt="企鹅 (penguin)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip" aria-label="Download Yelu Pinyin WenKai v0.200">Download</a></li>
+<li><h3>Yelu Pinyin Hei</h3><p lang="zh-CN">夜鹭拼音黑</p><div class="bird printed"><img src="../samples/Hei-bird.svg" alt="海鸥 (seagull)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip" aria-label="Download Yelu Pinyin Hei v0.201">Download</a></li>
+<li><h3>Yelu Pinyin Song</h3><p lang="zh-CN">夜鹭拼音宋</p><div class="bird printed"><img src="../samples/Song-bird.svg" alt="孔雀 (peacock)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip" aria-label="Download Yelu Pinyin Song v0.200">Download</a></li>
+<li><h3>Yelu Pinyin FangSong</h3><p lang="zh-CN">夜鹭拼音仿宋</p><div class="bird printed"><img src="../samples/FangSong-bird.svg" alt="雨燕 (swift)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip" aria-label="Download Yelu Pinyin FangSong v0.200">Download</a></li>
+<li><h3>Yelu Pinyin Kai</h3><p lang="zh-CN">夜鹭拼音楷</p><div class="bird Kai" lang="zh-CN"><i aria-hidden="true">夜鹭</i>鸳鸯</div><span>In development</span></li>
+</ul>
+<p class="download-note">Read the <a href="guide.html">user guide</a> and <a href="guide.html#license">licenses</a> before you start.</p>
+<p class="download-note"><a href="../YeluPinyin-Guides.zip" download>Download offline guides (ZIP)</a> for all four fonts, with examples, commands and troubleshooting in English and Chinese.</p>
+<details class="download-note" id="versions">
+<summary>Version history</summary>
+<p><strong>Yelu Pinyin Hei Regular · v0.201</strong> · <a href="https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201">Release notes</a></p>
+<p>Larger dots above lowercase i and j make the pinyin easier to read at small sizes. Latin letters in the main text and the spacing between pinyin letters are unchanged.</p>
+<p><strong>Yelu Pinyin Song, Hei, FangSong and WenKai Regular · v0.200</strong> · <a href="https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200">Release notes</a></p>
+<p>All four fonts cover the 8,105 characters in the Table of General Standard Chinese Characters. They support pinyin by character and by word. In FangSong, the tail of q may touch the character 戚 below it.</p>
+<p>If you have an earlier version of WenKai, remove it first. The two versions share the same font name and internal version number. <a href="https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200-beta">Earlier WenKai release</a></p>
+</details>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap trial-grid">
+<div class="credits">
+<p>Yelu Pinyin is an independent type design experiment based on Hanyu Pinyin conventions. Inspired by <a href="https://canto.hk/" target="_blank" rel="noopener noreferrer">Canto</a> and <a href="https://github.com/MaruTama/Mengshen-pinyin-font" target="_blank" rel="noopener noreferrer">Mengshen</a>, the project is led by <a href="https://github.com/TasuiD" target="_blank" rel="noopener noreferrer">@TasuiD</a> with help from Codex.</p>
+<p>All four fonts are free for commercial use under the <a href="guide.html#license">SIL Open Font License 1.1</a>.</p>
+<p>Character readings come from Unicode Unihan. The project supplies the phrase rules.</p>
+</div>
+<div class="support">
+<p>Try the fonts and let us know how they work for you.</p>
+<p>Share feedback on <a href="https://github.com/TasuiD/YeluPinyin/issues">GitHub Issues</a> or in QQ group <strong class="group-number">625634328</strong>.</p>
+<button id="support-open" aria-haspopup="dialog" aria-controls="support-dialog"><span id="support">Buy the heron a fish</span><img src="../heron.png" width="30" height="20" alt=""></button>
+</div>
+</div></footer>
+<dialog id="support-dialog" aria-labelledby="support-title" aria-describedby="support-status">
+<form method="dialog"><h2 id="support-title">Buy the heron a fish<img src="../heron.png" width="54" height="36" alt=""></h2><button aria-label="Close donation details" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+<p id="support-status">Your support gives me more time to update and maintain Yelu Pinyin.</p>
+<p>Scan the code on the left with WeChat or the one on the right with Alipay.</p>
+<a class="support-card" href="../YeluPinyin-Support.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size WeChat and Alipay QR codes in a new tab"><img src="../YeluPinyin-Support.png" width="1600" height="1200" loading="lazy" alt="Scan the left QR code with WeChat or the right one with Alipay."></a>
+<details class="support-notes" open>
+<summary>About donations</summary>
+<p>Donations are voluntary. You can download the fonts and use them for personal and commercial projects without donating.</p>
+</details>
+</dialog>
+<script src="../theme.js?v=3"></script><script src="../cases.js?v=26"></script><script src="../headlines.js?v=202"></script><script src="../try.js?v=203"></script></body></html>
