@@ -1,3 +1,5 @@
+**简体中文** · [English](README.en.md)
+
 # ![夜鹭拼音项目 · Yelu Pinyin Project — 用字体实现汉语拼音的规范排版，逐字注音与分词连写对照](assets/brand/YeluPinyin-Mono.png)
 
 夜鹭拼音是一项基于个人学习与实践开展的字体设计与开发实验。以汉语拼音相关标准和规范文件为依据，通过字体设计与 OpenType 技术，实现汉字注音、分词连写、声调标注、儿化音及拼音标点等排版功能。
@@ -6,7 +8,7 @@
 
 无需额外安装注音插件，无需连接网络。
 
-**[在线试用](https://tasuid.github.io/YeluPinyin/) · [English website](https://tasuid.github.io/YeluPinyin/en/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
+**[在线试用](https://tasuid.github.io/YeluPinyin/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
 
 ## 字体家族
 
@@ -39,11 +41,11 @@
 
 解压后，打开 `README.txt` 快速入门。中文手册为 `使用手册_UserGuide.html`，英文手册为 `UserGuide.en.html`。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
 
-Open `UserGuide.en.html` in the unzipped folder for installation steps, examples and troubleshooting. You can also [read the guide online](https://tasuid.github.io/YeluPinyin/en/guide.html) or [download the guides for all four fonts](https://tasuid.github.io/YeluPinyin/YeluPinyin-Guides.zip).
+也可[在线阅读使用说明](https://tasuid.github.io/YeluPinyin/guide.html)，或[单独下载四款字体的中英文手册](https://tasuid.github.io/YeluPinyin/YeluPinyin-Guides.zip)。
 
 分发字体时，请一并保留版权声明和许可证。
 
-所有公开发布版本均可通过 [Releases](../../releases) 页面获取。
+所有公开发布版本均可通过 [Releases](https://github.com/TasuiD/YeluPinyin/releases) 页面获取。
 
 ## 功能特性
 
@@ -303,7 +305,7 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 欢迎通过以下渠道交流、反馈问题及提出改进建议。
 
-- **GitHub Issues**：[提交问题](../../issues)
+- **GitHub Issues**：[提交问题](https://github.com/TasuiD/YeluPinyin/issues)
 - **QQ 交流群**：`625634328`
 
 欢迎反馈以下问题：
