@@ -117,7 +117,7 @@ h3{font-size:22px}
 @font-face{font-family:Trial;src:url(WenKai.woff2?v=200-ge4) format("woff2");font-display:swap}
 
 
-textarea.ink,#view.ink{display:block;min-width:0;width:100%;padding:3px 0;resize:none;overflow:hidden;field-sizing:content;min-height:1.92em;max-height:60vh;overflow-y:auto;text-align:left;font:inherit;font-family:Trial,serif;line-height:1.92;letter-spacing:normal;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--ink);border:0;border-radius:0;background:white;cursor:text;scroll-margin-top:96px;caret-color:#111}
+textarea.ink,#view.ink{display:block;min-width:0;width:100%;padding:3px 0;resize:none;overflow:hidden;field-sizing:content;min-height:1.92em;max-height:60vh;overflow-y:auto;text-align:left;font:inherit;font-family:PreviewWenKai,serif;line-height:1.92;letter-spacing:normal;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--ink);border:0;border-radius:0;background:white;cursor:text;scroll-margin-top:96px;caret-color:#111}
 #stage{font-size:var(--fs);min-width:0;grid-template-columns:minmax(0,1fr)}
 
 .example textarea.ink{padding:20px 24px}
@@ -187,7 +187,7 @@ html{scroll-padding-top:76px}
  html[lang="en"] .mast-actions{gap:5px}
 }
 @font-face{font-family:TitleSans;src:url(labels/TitleSans.woff) format("woff");font-display:swap}
-@font-face{font-family:"Crimson Pro";src:url(labels/CrimsonPro.ttf) format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Crimson Pro";src:url(labels/CrimsonPro.woff2?v=209) format("woff2");font-weight:500;font-display:swap}
 .mast img,#support-open img{animation:heron-spin 16s linear infinite}
 @keyframes heron-spin{to{transform:rotate(360deg)}}
 .mast>a:is(:hover,:focus-visible) img,#support-open:is(:hover,:focus-visible) img{animation-play-state:paused}
@@ -286,7 +286,7 @@ footer .support{grid-column:span 2}
 #support-dialog{width:min(92%,496px);font:14px/1.75 system-ui,"PingFang SC",sans-serif;padding:clamp(18px,5vw,32px);color:var(--ink);overscroll-behavior:contain;text-wrap:pretty}
 #support-dialog::backdrop{background:#0007}
 #support-dialog form{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
-#support-dialog h2{display:flex;align-items:center;gap:6px;font:400 clamp(18px,7.25vw,36px)/1.75 Trial,serif;white-space:nowrap;letter-spacing:0}
+#support-dialog h2{display:flex;align-items:center;gap:6px;font:400 clamp(18px,7.25vw,36px)/1.75 PreviewWenKai,serif;white-space:nowrap;letter-spacing:0}
 #support-dialog h2 img{width:1.5em;height:auto}
 #support-dialog form button{width:40px;height:40px;margin:-6px -8px 0 0}
 #support-dialog button:hover{background:var(--line)}
@@ -300,7 +300,7 @@ footer .support{grid-column:span 2}
 .download-styles{row-gap:6px}
 .download-styles li{padding:22px var(--edge);display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;text-align:center;justify-items:center}
 .download-styles .bird{position:relative;font-size:40px;color:var(--ink);line-height:1.7;height:1.7em;margin-block:8px;white-space:nowrap}
-.bird i{font-family:Trial,serif;font-style:normal;font-weight:400}
+.bird i{font-family:PreviewWenKai,serif;font-style:normal;font-weight:400}
 .bird i{position:absolute;top:0;left:0;height:.57em;overflow:hidden;letter-spacing:normal}
 .bird:not(.printed){padding-top:.31em;width:2.5em;letter-spacing:.25em;text-indent:.25em}
 .bird i{text-indent:0}
@@ -447,18 +447,24 @@ footer .support{grid-column:span 2}
 .license-reader pre{margin:0;max-height:55vh;overflow:auto;tab-size:4}
 .license-reader pre:not([lang]){font:15px/1.85 system-ui,sans-serif}
 
-/* The title and bird specimens are outlines from the shipped fonts. */
+/* Keep the fixed samples separate from full OpenType fonts used for edits. */
 @font-face{font-family:YeluSong;src:url(Song.woff2?v=200-ge4) format("woff2");font-display:swap}
 @font-face{font-family:YeluHei;src:url(Hei.woff2?v=201-ge4) format("woff2");font-display:swap}
 @font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200-ge4) format("woff2");font-display:swap}
-textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
+@font-face{font-family:PreviewWenKai;src:url(samples/WenKai.woff2?v=209) format("woff2");font-display:swap}
+@font-face{font-family:PreviewCases;src:url(samples/WenKai-cases.woff2?v=209) format("woff2");font-display:swap}
+@font-face{font-family:PreviewSong;src:url(samples/Song.woff2?v=209) format("woff2");font-display:swap}
+@font-face{font-family:PreviewHei;src:url(samples/Hei.woff2?v=209) format("woff2");font-display:swap}
+@font-face{font-family:PreviewFangSong;src:url(samples/FangSong.woff2?v=209) format("woff2");font-display:swap}
+#view.ink{font-family:var(--trial-face,PreviewWenKai),serif}
+#cases textarea.ink{font-family:var(--trial-face,PreviewCases),serif}
 .fonts [data-face]{cursor:pointer;color:var(--ink)}
 .fonts .active{color:white}
 .font-heading{display:flex;gap:10px}
 /* Keep the loading text out of the controls' intrinsic width when they wrap. */
 #font-status{flex:1;contain:inline-size;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ink)}
 .intro-title{display:flex;flex-direction:column;gap:16px;justify-content:space-between}
-.specimen{display:grid;width:100%;max-width:524px;line-height:1;position:relative}
+.specimen{display:grid;width:100%;aspect-ratio:1080/352;max-width:524px;line-height:1;position:relative}
 .specimen img,.specimen svg{display:block;width:100%;height:auto;pointer-events:none;fill:currentColor}
 .specimen [data-slide]:not(.current){display:none}
 .caret.blink{animation:caret-blink 1s steps(1,end) infinite}

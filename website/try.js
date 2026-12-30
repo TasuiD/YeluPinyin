@@ -103,7 +103,8 @@ try{
  sessionStorage.removeItem(trialKey)
  if(saved)previousTrial=JSON.parse(saved)
 }catch{}
-editor(view,previousTrial?.text??'孤帆远影碧空尽，\n唯/见/长江/天际/流/。')
+const initialText='孤帆远影碧空尽，\n唯/见/长江/天际/流/。'
+editor(view,previousTrial?.text??initialText)
 function readSource(){change(view,sourceInput.value)}
 sourceInput.addEventListener('input',e=>{if(!e.isComposing)readSource()})
 sourceInput.addEventListener('compositionend',readSource)
@@ -212,116 +213,192 @@ function reflow(){
 fitExamples()
 window.addEventListener('resize',reflow)
 
-// Each group holds the contours for a Hanzi and its attached reading.
-const head=$('.specimen')
-const picks=[...document.querySelectorAll('[data-show]')]
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
-const ns='http://www.w3.org/2000/svg'
-function vector(tag,attrs){
- const node=document.createElementNS(ns,tag)
- for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value)
- return node
-}
-const stage=vector('svg',{viewBox:'0 0 10800 3520',class:'land','aria-hidden':true})
-const slides=picks.map(button=>{
- const key=button.dataset.show
- const slide=vector('g',{'data-slide':key})
- for(const [x,y,paths] of headlines[key]){
-  const pair=vector('g',{transform:'translate(0 '+y+') scale(1 -1)'})
-  for(const [dx,dy,d] of paths)pair.append(vector('path',{transform:'translate('+dx+' '+dy+')',d}))
-  slide.append(pair)
+// The headline data is independent of the editable fonts.
+const assetBase=new URL(localize('./','../'),document.baseURI)
+function startCarousel(){
+ if(typeof headlines==='undefined'){
+  const image=new Image()
+  image.alt=''
+  image.src=new URL('samples/Song.svg',assetBase)
+  $('.specimen').append(image)
+  return ()=>{}
  }
- stage.append(slide)
- return slide
-})
-const cursor=vector('rect',{width:37,height:1480,rx:10,class:'caret'})
-stage.append(cursor)
-head.replaceChild(stage,head.querySelector('img'))
-let index=0,count=0,clock,visible=true,userSelected=false,hovered=false
-const headlineLength=slides[0].children.length
-function paintSlide(){
- const key=picks[index].dataset.show
- const letters=headlines[key]
- const complete=count===letters.length
- choices.style.setProperty('--selection',index)
- slides.forEach((group,i)=>group.classList.toggle('current',i===index))
- picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
- Array.from(slides[index].children).forEach((pair,i)=>pair.style.visibility=i<count?'visible':'hidden')
- const [x,y]=count?letters[count-1]:[0,1480]
- cursor.setAttribute('x',x)
- cursor.setAttribute('y',y-1380)
- cursor.classList.toggle('blink',complete && visible && !reduceMotion.matches)
- cursor.style.visibility=reduceMotion.matches?'hidden':'visible'
-}
-function schedule(){
- clearTimeout(clock)
- if(reduceMotion.matches)count=headlineLength
- paintSlide()
- if(document.hidden || !visible || reduceMotion.matches)return
- if(count<headlineLength){
-  clock=setTimeout(()=>{count++;schedule()},count===5?310:145)
- }else if(!hovered){
-  // Give a manually selected face more reading time before the next slide.
-  clock=setTimeout(()=>{
-   userSelected=false
-   index=(index+1)%slides.length
-   count=0
-   schedule()
-  },userSelected?8500:3400)
+ // Each group holds the contours for a Hanzi and its attached reading.
+ const head=$('.specimen')
+ const picks=[...document.querySelectorAll('[data-show]')]
+ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+ const ns='http://www.w3.org/2000/svg'
+ function vector(tag,attrs){
+  const node=document.createElementNS(ns,tag)
+  for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value)
+  return node
  }
-}
-function showHeadline(key){
- const next=picks.findIndex(b=>b.dataset.show===key)
- const same=userSelected && next===index
- index=next
- userSelected=true
- if(!same)count=0
- schedule()
-}
-const choices=$('.type-choices')
-picks.forEach(button=>{
- button.addEventListener('pointerenter',event=>{
-  if(event.pointerType!=='mouse')return
-  hovered=true
-  showHeadline(button.dataset.show)
+ const stage=vector('svg',{viewBox:'0 0 10800 3520',class:'land','aria-hidden':true})
+ const slides=picks.map(button=>{
+  const slide=vector('g',{'data-slide':button.dataset.show})
+  stage.append(slide)
+  return slide
  })
- button.onclick=()=>showHeadline(button.dataset.show)
-})
-choices.addEventListener('pointerleave',()=>{
- if(!hovered)return
- hovered=false
- userSelected=false
+ function buildSlide(i){
+  const slide=slides[i]
+  if(slide.childElementCount)return
+  const button=picks[i]
+  const key=button.dataset.show
+  for(const [x,y,paths] of headlines[key]){
+   const pair=vector('g',{transform:'translate(0 '+y+') scale(1 -1)'})
+   for(const [dx,dy,d] of paths)pair.append(vector('path',{transform:'translate('+dx+' '+dy+')',d}))
+   slide.append(pair)
+  }
+ }
+ buildSlide(0)
+ const cursor=vector('rect',{width:37,height:1480,rx:10,class:'caret'})
+ stage.append(cursor)
+ head.replaceChild(stage,head.querySelector('noscript'))
+ let index=0,clock,visible=true,userSelected=false,hovered=false
+ const headlineLength=slides[0].children.length
+ // Show the first title immediately. Subsequent slides keep the typing effect.
+ let count=headlineLength
+ function paintSlide(){
+  const key=picks[index].dataset.show
+  const letters=headlines[key]
+  const complete=count===letters.length
+  choices.style.setProperty('--selection',index)
+  slides.forEach((group,i)=>group.classList.toggle('current',i===index))
+  picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  Array.from(slides[index].children).forEach((pair,i)=>pair.style.visibility=i<count?'visible':'hidden')
+  const [x,y]=count?letters[count-1]:[0,1480]
+  cursor.setAttribute('x',x)
+  cursor.setAttribute('y',y-1380)
+  cursor.classList.toggle('blink',complete && visible && !reduceMotion.matches)
+  cursor.style.visibility=reduceMotion.matches?'hidden':'visible'
+ }
+ // The first slide is complete before any other outlines are needed.
+ let loading=false
+ function loadOthers(){
+  if(loading || headlines.Hei)return
+  loading=true
+  const script=document.createElement('script')
+  script.src=new URL('headlines.js?v=209',assetBase)
+  script.onload=()=>{
+   loading=false
+   if(index!==0)schedule()
+  }
+  script.onerror=()=>{
+   loading=false
+   // Keep the first specimen usable if the network is down.
+   index=0
+   count=headlineLength
+   paintSlide()
+  }
+  document.head.append(script)
+ }
+ function schedule(){
+  clearTimeout(clock)
+  if(!headlines[picks[index].dataset.show]){
+   loadOthers()
+   return
+  }
+  buildSlide(index)
+  if(reduceMotion.matches)count=headlineLength
+  paintSlide()
+  if(document.hidden || !visible || reduceMotion.matches)return
+  if(count<headlineLength){
+   clock=setTimeout(()=>{count++;schedule()},count===5?310:145)
+  }else if(!hovered){
+   // Give a manually selected face more reading time before the next slide.
+   clock=setTimeout(()=>{
+    userSelected=false
+    index=(index+1)%slides.length
+    count=0
+    schedule()
+   },userSelected?8500:3400)
+  }
+ }
+ function show(key){
+  const next=picks.findIndex(b=>b.dataset.show===key)
+  const same=userSelected && next===index
+  index=next
+  userSelected=true
+  if(!same)count=0
+  schedule()
+ }
+ const choices=$('.type-choices')
+ picks.forEach(button=>{
+  button.addEventListener('pointerenter',event=>{
+   if(event.pointerType!=='mouse')return
+   hovered=true
+   show(button.dataset.show)
+  })
+  button.onclick=()=>show(button.dataset.show)
+ })
+ choices.addEventListener('pointerleave',()=>{
+  if(!hovered)return
+  hovered=false
+  userSelected=false
+  schedule()
+ })
+ choices.addEventListener('keydown',event=>{
+  if(!['ArrowRight','ArrowLeft'].includes(event.key))return
+  event.preventDefault()
+  const b=picks[(picks.indexOf(event.target)+(event.key==='ArrowRight'?1:-1)+picks.length)%picks.length]
+  b.focus()
+  show(b.dataset.show)
+ })
+ reduceMotion.addEventListener('change',schedule)
+ document.addEventListener('visibilitychange',schedule)
+ new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  schedule()
+ }).observe(head)
  schedule()
+ return show
+}
+let queuedHeadline
+let showHeadline=key=>{queuedHeadline=key}
+document.addEventListener('DOMContentLoaded',()=>{
+ showHeadline=startCarousel()
+ if(queuedHeadline)showHeadline(queuedHeadline)
 })
-choices.addEventListener('keydown',event=>{
- if(!['ArrowRight','ArrowLeft'].includes(event.key))return
- event.preventDefault()
- const b=picks[(picks.indexOf(event.target)+(event.key==='ArrowRight'?1:-1)+picks.length)%picks.length]
- b.focus()
- showHeadline(b.dataset.show)
-})
-reduceMotion.addEventListener('change',schedule)
-document.addEventListener('visibilitychange',schedule)
-new IntersectionObserver(([entry])=>{
- visible=entry.isIntersecting
- schedule()
-}).observe(head)
-schedule()
 const faceButtons=[...document.querySelectorAll('.fonts [data-face]')]
-let selection=0
+const activeFace=()=>$('.fonts .active').dataset.face
+const fullFamily=key=>key==='WenKai'?'Trial':'Yelu'+key
+let editing=previousTrial?.text!=null && previousTrial.text!==initialText
+let requestedFace,selection=0
+async function loadFamily(family,text){
+ const fonts=await document.fonts.load('32px '+family,text)
+ if(!fonts.length)throw Error('Font unavailable')
+}
+async function loadFace(key){
+ if(!editing){
+  try{
+   if(key==='WenKai'){
+    // The poem and the examples use separate subsets so the poem can paint first.
+    await Promise.all([loadFamily('PreviewWenKai','孤'),loadFamily('PreviewCases','音')])
+    return ''
+   }
+   const preview='Preview'+key
+   await loadFamily(preview,'孤')
+   return preview
+  }catch{
+   // A missing sample file should not prevent using the original web font.
+  }
+ }
+ const family=fullFamily(key)
+ await loadFamily(family,'银行')
+ return family
+}
 async function selectFace(key){
+ requestedFace=key
  const request=++selection
  const button=faceButtons.find(b=>b.dataset.face===key)
  const label=button.querySelector('span').textContent
- const family=key==='WenKai'?'Trial':'Yelu'+key
  const status=$('#font-status')
  status.textContent=''
  $('#error').hidden=true
  const pending=setTimeout(()=>{if(request===selection)status.textContent=localize('正在载入','Loading ')+label+'…'},300)
  try{
-  const loaded=await document.fonts.load('32px '+family,'银行')
+  const family=await loadFace(key)
   if(request!==selection)return
-  if(!loaded.length)throw Error('Font unavailable')
   document.documentElement.style.setProperty('--trial-face',family)
   faceButtons.forEach(b=>{
    b.classList.toggle('active',b===button)
@@ -330,12 +407,23 @@ async function selectFace(key){
   $('#paper').setAttribute('aria-label',label+localize('试排',' preview'))
   reflow()
  }catch{
-  if(request===selection)$('#error').hidden=false
+  if(request===selection){
+   requestedFace=activeFace()
+   $('#error').hidden=false
+  }
  }finally{
   clearTimeout(pending)
   if(request===selection)status.textContent=''
  }
 }
+// Keep each edited run in ONE full font, including contextual readings and VS commands.
+function enableEditing(event){
+ if(editing || !event.target.matches('#view,#source,#cases textarea'))return
+ editing=true
+ selectFace(requestedFace)
+}
+document.addEventListener('focusin',enableEditing)
+document.addEventListener('input',enableEditing,true)
 // Only the trial controls select an editing font.
 faceButtons.forEach(button=>button.onclick=()=>{
  showHeadline(button.dataset.face)
@@ -344,7 +432,7 @@ faceButtons.forEach(button=>button.onclick=()=>{
 selectFace(faceButtons.find(b=>b.dataset.face===previousTrial?.face)?.dataset.face??'WenKai')
 localeLink.addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
- const face=$('.fonts .active').dataset.face
+ const face=activeFace()
  try{
   sessionStorage.setItem(trialKey,JSON.stringify({text:sourceInput.value,face,size:chosenSize}))
  }catch{}

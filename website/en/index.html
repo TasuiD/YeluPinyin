@@ -9,7 +9,13 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" type="image/png" href="../heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=208"></head><body>
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=209">
+<link rel="preload" href="../samples/WenKai.woff2?v=209" as="font" type="font/woff2" crossorigin>
+<script defer src="../theme.js?v=3"></script>
+<script defer src="../cases.js?v=26"></script>
+<script defer src="../try.js?v=209"></script>
+<script defer fetchpriority="high" src="../samples/Song.js?v=209"></script>
+</head><body>
 <svg style="display:none"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
@@ -18,7 +24,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </defs></svg>
 
 <header><div class="mast">
-<a class="brand" href="#intro"><img src="../heron.png" width="48" height="32" alt=""><strong lang="zh-CN">夜鹭拼音</strong><b lang="en">Yelu Pinyin<span> Project</span></b></a>
+<a class="brand" href="#intro"><img fetchpriority="low" src="../heron.png" width="48" height="32" alt=""><strong lang="zh-CN">夜鹭拼音</strong><b lang="en">Yelu Pinyin<span> Project</span></b></a>
 <div id="site-nav" role="navigation" aria-label="Main navigation"><a href="#intro">About</a><a href="#trial">Try it</a><a href="#features">Features</a><a href="guide.html">Guide</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <div class="mast-actions">
 <a class="desktop-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -31,7 +37,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="intro wrap">
 <div class="intro-title" role="region" aria-label="Font samples" aria-roledescription="carousel">
 <div class="specimen" role="img" lang="zh-CN" aria-label="用字体实现汉语拼音的规范排版">
-<img src="../samples/Song.svg" alt="" width="1080" height="352"></div>
+<noscript><img src="../samples/Song.svg" alt="" width="1080" height="352"></noscript></div>
 <div class="type-choices" role="group" aria-label="Sample typeface">
 <button type="button" data-show="Song" aria-pressed="true"><b lang="zh-CN" class="Serif">宋体</b><span>Song</span></button>
 <button type="button" data-show="Hei" aria-pressed="false"><b lang="zh-CN" class="Sans">黑体</b><span>Hei</span></button>
@@ -89,10 +95,10 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="wrap details">
 <div class="title"><h2 id="downloads-title">Download fonts</h2></div>
 <ul class="trial-grid download-styles" aria-label="Available fonts">
-<li><h3>Yelu Pinyin WenKai</h3><p lang="zh-CN">夜鹭拼音文楷</p><div class="bird printed"><img src="../samples/WenKai-bird.svg?v=201" alt="企鹅 (penguin)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip" aria-label="Download Yelu Pinyin WenKai v0.200">Download</a></li>
-<li><h3>Yelu Pinyin Hei</h3><p lang="zh-CN">夜鹭拼音黑</p><div class="bird printed"><img src="../samples/Hei-bird.svg" alt="海鸥 (seagull)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip" aria-label="Download Yelu Pinyin Hei v0.201">Download</a></li>
-<li><h3>Yelu Pinyin Song</h3><p lang="zh-CN">夜鹭拼音宋</p><div class="bird printed"><img src="../samples/Song-bird.svg" alt="孔雀 (peacock)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip" aria-label="Download Yelu Pinyin Song v0.200">Download</a></li>
-<li><h3>Yelu Pinyin FangSong</h3><p lang="zh-CN">夜鹭拼音仿宋</p><div class="bird printed"><img src="../samples/FangSong-bird.svg" alt="雨燕 (swift)" width="100" height="68"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip" aria-label="Download Yelu Pinyin FangSong v0.200">Download</a></li>
+<li><h3>Yelu Pinyin WenKai</h3><p lang="zh-CN">夜鹭拼音文楷</p><div class="bird printed"><img src="../samples/WenKai-bird.svg?v=201" alt="企鹅 (penguin)" width="100" height="68" loading="lazy" decoding="async" fetchpriority="low"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip" aria-label="Download Yelu Pinyin WenKai v0.200">Download</a></li>
+<li><h3>Yelu Pinyin Hei</h3><p lang="zh-CN">夜鹭拼音黑</p><div class="bird printed"><img src="../samples/Hei-bird.svg" alt="海鸥 (seagull)" width="100" height="68" loading="lazy" decoding="async" fetchpriority="low"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip" aria-label="Download Yelu Pinyin Hei v0.201">Download</a></li>
+<li><h3>Yelu Pinyin Song</h3><p lang="zh-CN">夜鹭拼音宋</p><div class="bird printed"><img src="../samples/Song-bird.svg" alt="孔雀 (peacock)" width="100" height="68" loading="lazy" decoding="async" fetchpriority="low"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip" aria-label="Download Yelu Pinyin Song v0.200">Download</a></li>
+<li><h3>Yelu Pinyin FangSong</h3><p lang="zh-CN">夜鹭拼音仿宋</p><div class="bird printed"><img src="../samples/FangSong-bird.svg" alt="雨燕 (swift)" width="100" height="68" loading="lazy" decoding="async" fetchpriority="low"></div><a href="https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip" aria-label="Download Yelu Pinyin FangSong v0.200">Download</a></li>
 <li><h3>Yelu Pinyin Kai</h3><p lang="zh-CN">夜鹭拼音楷</p><div class="bird Kai" lang="zh-CN"><i aria-hidden="true">夜鹭</i>鸳鸯</div><span>In development</span></li>
 </ul>
 <p class="download-note">Read the <a href="guide.html">user guide</a> and <a href="guide.html#license">licenses</a> before you start.</p>
@@ -130,4 +136,4 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <p>Donations are voluntary. You can download the fonts and use them for personal and commercial projects without donating.</p>
 </details>
 </dialog>
-<script src="../theme.js?v=3"></script><script src="../cases.js?v=26"></script><script src="../headlines.js?v=202"></script><script src="../try.js?v=208"></script></body></html>
+</body></html>
