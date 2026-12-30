@@ -10,19 +10,29 @@
 
 ## 字体家族
 
-夜鹭拼音字体计划提供多种字体风格，以满足不同的教学、阅读及排版需求。
+宋、黑、仿宋和文楷均可在线试排，支持逐字注音与分词连写。
 
 | 字体名称 | 英文名称 | 当前版本 | 开发状态 |
 |---|---|---|---|
 | 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200-beta | 公开测试 |
-| 夜鹭拼音黑 | Yelu Pinyin Hei | — | 开发中 |
-| 夜鹭拼音宋 | Yelu Pinyin Song | — | 开发中 |
-| 夜鹭拼音仿宋 | Yelu Pinyin FangSong | — | 开发中 |
+| 夜鹭拼音黑 | Yelu Pinyin Hei | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
+| 夜鹭拼音宋 | Yelu Pinyin Song | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
+| 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
 | 夜鹭拼音楷 | Yelu Pinyin Kai | — | 开发中 |
 
-目前首先开放夜鹭拼音文楷 Regular 的公开测试。
-
 ## 下载字体
+
+### 夜鹭拼音宋、黑、仿宋 · v0.200
+
+三款均为 Regular 字重的 TrueType 字体，覆盖《通用规范汉字表》全部 8,105 字。每个下载包都附有离线使用手册、九组实排样张和许可文件。
+
+| 字体 | 正文 | 拼音 | 下载 |
+|---|---|---|---|
+| [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
+| [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinHei-v0.200.zip) |
+| [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+
+[发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200) · 仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文功能示例图使用文楷。
 
 ### 夜鹭拼音文楷 · Yelu Pinyin WenKai
 
@@ -134,16 +144,13 @@
 
 ### 1. 安装字体
 
-下载并解压完整发布包，打开 `字体_fonts` 文件夹，双击 `夜鹭拼音文楷-常规_YeluPinyinWenKai-Regular.ttf` 安装字体。
+下载并解压完整发布包，打开 `字体_fonts` 文件夹，双击其中的 TTF 文件安装字体。
 
 安装完成后，重新打开文字编辑或排版软件。
 
 ### 2. 选择字体
 
-输入或选中中文文本，在字体菜单中选择以下字体名称。
-
-- 夜鹭拼音文楷
-- Yelu Pinyin WenKai
+输入或选中中文文本，在字体菜单中搜索「夜鹭拼音」或「Yelu Pinyin」，选择已安装的款式。
 
 ### 3. 自动注音
 
@@ -294,7 +301,7 @@
 
 ### 字体许可
 
-夜鹭拼音文楷采用 [SIL Open Font License 1.1](licenses/fonts/WenKai/OFL.txt) 许可。
+夜鹭拼音[宋](licenses/fonts/Song/OFL.txt)、[黑](licenses/fonts/Hei/OFL.txt)、[仿宋](licenses/fonts/FangSong/OFL.txt)与[文楷](licenses/fonts/WenKai/OFL.txt)均采用 SIL Open Font License 1.1。
 
 在遵守许可证条款的前提下，可免费用于个人及商业项目，允许嵌入、修改和再分发。
 
@@ -303,6 +310,8 @@
 请勿单独售卖字体文件。修改及再分发字体时，请遵守完整的许可证条款及保留字体名称相关规定。
 
 ### 字形来源
+
+宋、黑、仿宋分别使用思源宋体 SC、思源黑体 SC、朱雀仿宋作为正文基础。各款上游来源及署名见[宋](licenses/fonts/Song/NOTICE.md)、[黑](licenses/fonts/Hei/NOTICE.md)、[仿宋](licenses/fonts/FangSong/NOTICE.md)。
 
 夜鹭拼音文楷的汉字及基础字符基于[落霞孤鹜（LXGW）](https://github.com/lxgw)开发的[霞鹜文楷 GB（LXGW WenKai GB）](https://github.com/lxgw/LxgwWenKaiGB) Regular 1.530。
 

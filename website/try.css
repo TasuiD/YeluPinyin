@@ -17,23 +17,17 @@ main{width:100%}
 
 
 h1,h2,h3{font-family:"PingFang SC",system-ui,sans-serif;font-weight:600;line-height:1.28;margin:0;letter-spacing:.015em}
-h1,.lead{font-family:Trial,serif;font-weight:400;line-height:1.75;letter-spacing:normal}
-main{--section-size:clamp(18px,calc(1.833333vw - .7px),22px)}
 h1,h2{font-size:var(--section-size)}
-.lead{display:grid;grid-template-columns:max-content max-content;align-content:space-between;justify-content:start;min-height:100%;font-size:min(8.9cqi,47px);line-height:1.68;white-space:nowrap}
-.lead>span:first-child{grid-column:1/-1;margin-inline-start:-.184em}
-.lead>span:nth-child(2){margin-inline-start:-.069em}
-.lead>span:last-child{margin-inline-start:.25em}
-@media(min-width:801px) and (max-width:1150px){
- .lead{grid-template-columns:1fr;font-size:clamp(35px,10cqi,43px)}
- .lead>span:last-child{margin-inline-start:-.09em}
-}
 @media(min-width:801px){
- .intro-info{padding-block:0 6px}
+ /* Keep the selector below the shared headline / download alignment. */
+ .intro{padding-bottom:118px}
+ .intro .intro-title{position:relative;align-self:end}
+ .intro .type-choices{position:absolute;top:calc(100% + 16px);left:0}
+ .intro-info{padding-block:0 min(7px,calc(.63vw - .5px))}
  .intro-info .copy{text-wrap:pretty}
 }
 .plain-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-[data-shaped]::before{content:attr(data-shaped) / "";white-space:nowrap}
+
 p{margin:0}
 
 .copy,.caption p,.title p{color:#595959;font-size:14px;line-height:1.7}
@@ -99,7 +93,7 @@ footer .wrap{padding:24px var(--edge) 32px}
 .intro-title,.intro-info,.details h2,.details .title p{grid-column:1/-1}
 
 .intro-title,.intro-info{grid-row:auto;margin:0;padding-top:0}
-.intro-title{display:block}
+
 .download{margin:0}
 .intro{grid-template-rows:auto;padding:40px var(--edge) 32px;row-gap:24px}
 .work{padding:0 0 28px}
@@ -286,9 +280,9 @@ footer .support{grid-column:span 2}
 .download-styles{row-gap:6px}
 .download-styles li{padding:22px var(--edge);display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;text-align:center;justify-items:center}
 .download-styles .bird{position:relative;font-size:40px;color:var(--ink);line-height:1.7;height:1.7em;margin-block:8px;white-space:nowrap}
-.bird[data-input],.bird i{font-family:Trial,serif;font-style:normal;font-weight:400}
+.bird i{font-family:Trial,serif;font-style:normal;font-weight:400}
 .bird i{position:absolute;top:0;left:0;height:.57em;overflow:hidden;letter-spacing:normal}
-.bird:not([data-input]){padding-top:.31em;width:2.5em;letter-spacing:.25em;text-indent:.25em}
+.bird:not(.printed){padding-top:.31em;width:2.5em;letter-spacing:.25em;text-indent:.25em}
 .bird i{text-indent:0}
 .download-styles .bird{cursor:help}
 .bird [role=tooltip]{position:absolute;z-index:2;bottom:100%;left:50%;transform:translateX(-50%);width:148px;padding:6px 8px;font:12px/1.6 system-ui,sans-serif;letter-spacing:normal;text-indent:0;white-space:normal;text-wrap:balance;background:var(--ink);color:var(--paper);visibility:hidden}
@@ -432,3 +426,27 @@ footer .support{grid-column:span 2}
 .license-reader p{font-size:13px}
 .license-reader pre{margin:0;max-height:55vh;overflow:auto;tab-size:4}
 .license-reader pre:not([lang]){font:15px/1.85 system-ui,sans-serif}
+
+/* The title and bird specimens are outlines from the shipped fonts. */
+@font-face{font-family:YeluSong;src:url(Song.woff2?v=200) format("woff2");font-display:swap}
+@font-face{font-family:YeluHei;src:url(Hei.woff2?v=200) format("woff2");font-display:swap}
+@font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200) format("woff2");font-display:swap}
+textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
+.fonts [data-face]{cursor:pointer;color:var(--ink)}
+.fonts .active{color:white}
+#font-status:not(:empty){margin-bottom:8px;color:var(--ink);font-size:13px}
+.intro-title{display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.specimen{display:grid;width:100%;max-width:524px;line-height:1;position:relative}
+.specimen img,.specimen svg{display:block;width:100%;height:auto;pointer-events:none;fill:currentColor}
+.specimen [data-slide]:not(.current){display:none}
+.caret.blink{animation:caret-blink 1s steps(1,end) infinite}
+@keyframes caret-blink{50%{opacity:0}}
+.dark .specimen img,.dark .printed img{filter:invert(1)}
+.type-choices{position:relative;display:flex;width:max-content;align-items:center;--step:clamp(52px,14cqi,64px);margin-left:calc(16px - var(--step)/2)}
+.type-choices button{position:relative;cursor:pointer;font:15px/1.2 system-ui,sans-serif;color:var(--ink);padding:9px 0 11px;width:var(--step);opacity:.65}
+.type-choices button[aria-pressed=true],.type-choices button:hover{opacity:1}
+.type-choices::after{content:"";position:absolute;left:calc(var(--step)/2 - 15px);width:30px;bottom:2px;border-bottom:2px solid currentColor;transform:translateX(calc(var(--selection,0)*var(--step)));transition:transform .22s ease;pointer-events:none}
+.bird.printed{padding:0;letter-spacing:normal;text-indent:0}
+.printed img{display:block}
+@media(prefers-reduced-motion:reduce){.caret.blink{animation:none}.type-choices::after{transition:none}}
+@media(max-width:800px){.intro-title{gap:12px}.specimen{max-width:510px}}

@@ -28,13 +28,6 @@ const alphabet='.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/
 const alias=/一([\u{E01A0}-\u{E01E1}])/gu
 const decode=s=>s.replace(alias,(_,vs)=>alphabet[vs.codePointAt(0)-0xe01a0])
 const encode=s=>s.replace(/(?<=[\p{Script=Han}])(?:\.(?:[A-Za-z]+[0-4]|r|·|-))*(?:\/)?/gu,m=>Array.from(m,c=>'一'+String.fromCodePoint(0xe01a0+alphabet.indexOf(c))).join(''))
-document.querySelectorAll('.intro [data-input],.bird[data-input]').forEach(el=>{
- const source=document.createElement('span')
- source.className='plain-heading'
- source.textContent=el.textContent
- el.replaceChildren(source)
- el.dataset.shaped=encode(el.dataset.input)
-})
 document.querySelectorAll('.download-styles .bird').forEach((bird,index)=>{
  const tip=document.createElement('span')
  tip.id='bird-tip-'+index
@@ -196,4 +189,134 @@ function fitExamples(){
 function reflow(){resize(view);fitExamples()}
 fitExamples()
 window.addEventListener('resize',reflow)
-document.fonts.load('56px Trial','银行').then(reflow).catch(()=>$('#error').hidden=false)
+
+// Each group holds the contours for a Hanzi and its attached reading.
+const head=$('.specimen')
+const picks=[...document.querySelectorAll('[data-show]')]
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const ns='http://www.w3.org/2000/svg'
+function vector(tag,attrs){
+ const node=document.createElementNS(ns,tag)
+ for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value)
+ return node
+}
+const stage=vector('svg',{viewBox:'0 0 10800 3520',class:'land','aria-hidden':true})
+const slides=picks.map(button=>{
+ const key=button.dataset.show
+ const slide=vector('g',{'data-slide':key})
+ for(const [x,y,paths] of headlines[key]){
+  const pair=vector('g',{transform:'translate(0 '+y+') scale(1 -1)'})
+  for(const [dx,dy,d] of paths)pair.append(vector('path',{transform:'translate('+dx+' '+dy+')',d}))
+  slide.append(pair)
+ }
+ stage.append(slide)
+ return slide
+})
+const cursor=vector('rect',{width:37,height:1480,rx:10,class:'caret'})
+stage.append(cursor)
+head.replaceChild(stage,head.querySelector('img'))
+let index=0,count=0,clock,visible=true,userSelected=false,hovered=false
+const headlineLength=slides[0].children.length
+function paintSlide(){
+ const key=picks[index].dataset.show
+ const letters=headlines[key]
+ const complete=count===letters.length
+ choices.style.setProperty('--selection',index)
+ slides.forEach((group,i)=>group.classList.toggle('current',i===index))
+ picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ Array.from(slides[index].children).forEach((pair,i)=>pair.style.visibility=i<count?'visible':'hidden')
+ const [x,y]=count?letters[count-1]:[0,1480]
+ cursor.setAttribute('x',x)
+ cursor.setAttribute('y',y-1380)
+ cursor.classList.toggle('blink',complete && visible && !reduceMotion.matches)
+ cursor.style.visibility=reduceMotion.matches?'hidden':'visible'
+}
+function schedule(){
+ clearTimeout(clock)
+ if(reduceMotion.matches)count=headlineLength
+ paintSlide()
+ if(document.hidden || !visible || reduceMotion.matches)return
+ if(count<headlineLength){
+  clock=setTimeout(()=>{count++;schedule()},count===5?310:145)
+ }else if(!hovered){
+  // Give a manually selected face more reading time before the next slide.
+  clock=setTimeout(()=>{
+   userSelected=false
+   index=(index+1)%slides.length
+   count=0
+   schedule()
+  },userSelected?8500:3400)
+ }
+}
+function showHeadline(key){
+ const next=picks.findIndex(b=>b.dataset.show===key)
+ const same=userSelected && next===index
+ index=next
+ userSelected=true
+ if(!same)count=0
+ schedule()
+}
+const choices=$('.type-choices')
+picks.forEach(button=>{
+ button.addEventListener('pointerenter',event=>{
+  if(event.pointerType!=='mouse')return
+  hovered=true
+  showHeadline(button.dataset.show)
+ })
+ button.onclick=()=>showHeadline(button.dataset.show)
+})
+choices.addEventListener('pointerleave',()=>{
+ if(!hovered)return
+ hovered=false
+ userSelected=false
+ schedule()
+})
+choices.addEventListener('keydown',event=>{
+ if(!['ArrowRight','ArrowLeft'].includes(event.key))return
+ event.preventDefault()
+ const b=picks[(picks.indexOf(event.target)+(event.key==='ArrowRight'?1:-1)+picks.length)%picks.length]
+ b.focus()
+ showHeadline(b.dataset.show)
+})
+reduceMotion.addEventListener('change',schedule)
+document.addEventListener('visibilitychange',schedule)
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ schedule()
+}).observe(head)
+schedule()
+const faceButtons=[...document.querySelectorAll('.fonts [data-face]')]
+let selection=0
+async function selectFace(key){
+ const request=++selection
+ const button=faceButtons.find(b=>b.dataset.face===key)
+ const label=button.querySelector('span').textContent
+ const family=key==='WenKai'?'Trial':'Yelu'+key
+ const status=$('#font-status')
+ status.textContent=''
+ $('#error').hidden=true
+ const pending=setTimeout(()=>{if(request===selection)status.textContent='正在载入'+label+'…'},300)
+ try{
+  const loaded=await document.fonts.load('32px '+family,'银行')
+  if(request!==selection)return
+  if(!loaded.length)throw Error('Font unavailable')
+  document.documentElement.style.setProperty('--trial-face',family)
+  faceButtons.forEach(b=>{
+   b.classList.toggle('active',b===button)
+   b.setAttribute('aria-pressed',String(b===button))
+  })
+  $('#paper').setAttribute('aria-label',label+'试排')
+  reflow()
+ }catch{
+  if(request===selection)$('#error').hidden=false
+ }finally{
+  clearTimeout(pending)
+  if(request===selection)status.textContent=''
+ }
+}
+// Only the trial controls select an editing font.
+faceButtons.forEach(button=>button.onclick=()=>{
+ showHeadline(button.dataset.face)
+ selectFace(button.dataset.face)
+})
+selectFace('WenKai')
