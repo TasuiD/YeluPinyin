@@ -1,29 +1,4 @@
 const $ = s=>document.querySelector(s)
-const supportDialog=$('#support-dialog')
-function openSupport(){
- if(supportDialog.open)return
- supportDialog.querySelector('details').open=true
- supportDialog.showModal()
- supportDialog.scrollTop=0
-}
-$('#support-open').onclick=openSupport
-function syncSupportLink(){
- if(location.hash==='#support')openSupport()
- else if(supportDialog.open)supportDialog.close()
-}
-window.addEventListener('hashchange',syncSupportLink)
-supportDialog.addEventListener('close',()=>{
- if(location.hash==='#support'){
-  history.replaceState(history.state,'',location.href.split('#')[0])
-  syncLocaleLink()
- }
-})
-syncSupportLink()
-supportDialog.addEventListener('click',event=>{
- if(event.target!==supportDialog)return
- const {left,right,top,bottom}=supportDialog.getBoundingClientRect()
- if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom)supportDialog.close()
-})
 const view=$('#view')
 // Web-only variation sequences (一 + VS177–242) keep commands in the Han run.
 // Decode aliases before copying text or syncing with the raw editor.

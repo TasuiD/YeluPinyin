@@ -188,10 +188,10 @@ html{scroll-padding-top:76px}
 }
 @font-face{font-family:TitleSans;src:url(labels/TitleSans.woff) format("woff");font-display:swap}
 @font-face{font-family:"Crimson Pro";src:url(labels/CrimsonPro.ttf) format("truetype");font-weight:200 900;font-display:swap}
-.mast img,#support-open img{animation:heron-spin 16s linear infinite}
+.mast img{animation:heron-spin 16s linear infinite}
 @keyframes heron-spin{to{transform:rotate(360deg)}}
-.mast>a:is(:hover,:focus-visible) img,#support-open:is(:hover,:focus-visible) img{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.mast img,#support-open img{animation:none}}
+.mast>a:is(:hover,:focus-visible) img{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mast img{animation:none}}
 .trial-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:24px}
 .controls{grid-column:1/3;min-width:0}
 .controls,#paper{padding:24px 20px}
@@ -280,28 +280,6 @@ footer p{margin:0}
 footer .credits{grid-column:span 4}
 footer .support{grid-column:span 2}
 @media(max-width:980px){footer .credits,footer .support{grid-column:1/-1}footer .support{margin-top:20px}}
-#support-open{gap:5px;font:inherit;color:inherit;padding:0}
-#support-open span{text-decoration:underline;text-underline-offset:3px}
-#support-open:hover{color:var(--ink);background:transparent}
-#support-dialog{width:min(92%,496px);font:14px/1.75 system-ui,"PingFang SC",sans-serif;padding:clamp(18px,5vw,32px);color:var(--ink);overscroll-behavior:contain;text-wrap:pretty}
-#support-dialog::backdrop{background:#0007}
-#support-dialog form{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
-#support-dialog h2{display:flex;align-items:center;gap:6px;font:400 clamp(18px,7.25vw,36px)/1.75 Trial,serif;white-space:nowrap;letter-spacing:0}
-#support-dialog h2 img{width:1.5em;height:auto}
-#support-dialog form button{width:40px;height:40px;margin:-6px -8px 0 0}
-#support-dialog button:hover{background:var(--line)}
-.support-card{display:block;margin:16px 0 6px;cursor:zoom-in}
-.support-card img{display:block;width:100%;height:auto}
-.support-kofi{margin-top:18px;text-align:center}
-.support-kofi a{display:block;width:min(242px,100%);margin:auto;border-radius:10px}
-.support-kofi a img{display:block;width:100%;height:auto}
-.support-kofi a:hover{background:transparent;filter:brightness(1.16)}
-.support-kofi a:focus-visible{outline-offset:4px}
-.dark .support-kofi a{box-shadow:0 0 0 1px #77bddf}
-.support-kofi p{margin:8px 0 0;font-size:13px;line-height:1.5;text-wrap:balance}
-.support-notes{margin-top:14px;font-size:13px;color:#666}
-.dark .support-notes{color:#bfbfbf}
-.support-notes summary{cursor:pointer;width:fit-content;padding-block:4px;color:var(--ink);font-weight:600}
 .download-note a,footer a{display:inline;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .download-styles{list-style:none;margin:0;padding:0;border-top:1px solid #ccc;color:#666;font-size:13px}
 .download-styles{row-gap:6px}
@@ -501,8 +479,6 @@ html[lang="en"] .download-styles h3{width:calc(100% + 24px);text-wrap:balance}
 html[lang="en"] .download-styles li>span{white-space:nowrap}
 html[lang="en"] .user-guide code{word-break:keep-all}
 html[lang="en"] small.reading-notes{letter-spacing:normal}
-html[lang="en"] #support-dialog h2{white-space:normal;font:500 clamp(23px,6.5vw,32px)/1.2 "Crimson Pro",serif}
-html[lang="en"] #support-dialog h2 img{width:1.2em}
 html[lang="en"] .user-guide summary{display:list-item;text-decoration:none}
 html[lang="en"] .user-guide summary:hover{text-decoration:underline}
 html[lang="en"] .user-guide details[open] summary{font-weight:600}

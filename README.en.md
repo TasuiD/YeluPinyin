@@ -8,7 +8,7 @@ In an app that supports the required OpenType features, type or select Chinese t
 
 Once installed, the fonts work offline without a plug-in.
 
-**[Try the fonts](https://tasuid.github.io/YeluPinyin/en/) · [Download](#download-fonts) · [Features](#features) · [Getting started](#getting-started) · [Licenses and credits](#licenses-and-credits) · [Feedback](#feedback) · [Support](#support)**
+**[Try the fonts](https://tasuid.github.io/YeluPinyin/en/) · [Download](#download-fonts) · [Features](#features) · [Getting started](#getting-started) · [Licenses and credits](#licenses-and-credits) · [Feedback](#feedback)**
 
 ## Font family
 
@@ -289,7 +289,7 @@ Thanks to LXGW, FONTWORKS, the Klee Project Authors, Unicode and the contributor
 
 ## Feedback
 
-**Using the fonts helps the project. Your feedback helps improve them.**
+**We’re not accepting donations yet. For now, the best way to support the project is to try the fonts and share your feedback.**
 
 - [Report a problem on GitHub Issues](https://github.com/TasuiD/YeluPinyin/issues)
 - Join QQ group `625634328`.
@@ -306,23 +306,6 @@ To help us reproduce a problem, please include the following details.
 6. A screenshot, if available.
 
 Remove personal information before sharing a report.
-
-## Support
-
-### Buy the heron a fish <img src="website/heron.png" width="30" height="20" alt="">
-
-<a href="website/YeluPinyin-Support.png"><img src="website/YeluPinyin-Support.png" width="512" alt="Scan the left QR code with WeChat or the right one with Alipay."></a>
-
-<a href="https://ko-fi.com/drayzzz"><img src="website/ko-fi.svg" width="242" height="46" alt="Buy me a fish on Ko-fi"></a>
-
-Your support helps me maintain and improve Yelu Pinyin.
-
-<details open>
-<summary>About donations</summary>
-
-Donations are voluntary. You can download and use the fonts for personal and commercial projects without donating.
-
-</details>
 
 ## About the project
 
