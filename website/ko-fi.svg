@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="46" viewBox="0 0 242 46" role="img" aria-labelledby="title">
+  <title id="title">Buy me a fish on Ko-fi</title>
+  <rect width="242" height="46" rx="10" fill="#004d78"/>
+  <g fill="#fff">
+    <g transform="translate(3 4.14) scale(.82)">
+    <path fill-rule="evenodd" d="M16 16.8 23.4 21Q32.8 10.6 42 23 32.8 35.4 23.4 25L16 29.2 17.5 23Zm18.1 5a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0Z"/>
+    <path d="M27.5 18 26 14.2Q30 13.8 33.2 17ZM27 27.8 26.5 31.6Q30.5 31.8 32.5 28Z"/>
+    </g>
+    <text x="125" y="28.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="15" textLength="156" lengthAdjust="spacingAndGlyphs">Buy me a fish on Ko-fi</text>
+  </g>
+  <path d="M213 28.5 224 17.5M214.5 17.5h9.5V27" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

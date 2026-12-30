@@ -292,6 +292,13 @@ footer .support{grid-column:span 2}
 #support-dialog button:hover{background:var(--line)}
 .support-card{display:block;margin:16px 0 6px;cursor:zoom-in}
 .support-card img{display:block;width:100%;height:auto}
+.support-kofi{margin-top:18px;text-align:center}
+.support-kofi a{display:block;width:min(242px,100%);margin:auto;border-radius:10px}
+.support-kofi a img{display:block;width:100%;height:auto}
+.support-kofi a:hover{background:transparent;filter:brightness(1.16)}
+.support-kofi a:focus-visible{outline-offset:4px}
+.dark .support-kofi a{box-shadow:0 0 0 1px #77bddf}
+.support-kofi p{margin:8px 0 0;font-size:13px;line-height:1.5;text-wrap:balance}
 .support-notes{margin-top:14px;font-size:13px;color:#666}
 .dark .support-notes{color:#bfbfbf}
 .support-notes summary{cursor:pointer;width:fit-content;padding-block:4px;color:var(--ink);font-weight:600}
@@ -454,7 +461,9 @@ footer .support{grid-column:span 2}
 textarea.ink,#view.ink{font-family:var(--trial-face,Trial),serif}
 .fonts [data-face]{cursor:pointer;color:var(--ink)}
 .fonts .active{color:white}
-#font-status:not(:empty){margin-bottom:8px;color:var(--ink);font-size:13px}
+.font-heading{display:flex;gap:10px}
+/* Keep the loading text out of the controls' intrinsic width when they wrap. */
+#font-status{flex:1;contain:inline-size;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ink)}
 .intro-title{display:flex;flex-direction:column;gap:16px;justify-content:space-between}
 .specimen{display:grid;width:100%;max-width:524px;line-height:1;position:relative}
 .specimen img,.specimen svg{display:block;width:100%;height:auto;pointer-events:none;fill:currentColor}
@@ -483,6 +492,7 @@ html[lang="en"] .fonts button{flex:1 0 auto;padding:7px 2px}
 html[lang="en"] .fonts button span{font-size:clamp(12px,4.2cqi,14px)}
 html[lang="en"] .fonts small{left:auto;right:0;transform:none}
 @container (max-width:255px){
+ html[lang="en"] .font-heading{gap:6px}
  html[lang="en"] .fonts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
  html[lang="en"] .fonts button{grid-column:span 2}
  html[lang="en"] .fonts button:nth-last-child(-n+2){grid-column:span 3}

@@ -8,7 +8,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" type="image/png" href="heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=204"></head><body>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=206"></head><body>
 <svg style="display:none"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
@@ -41,11 +41,10 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="band" id="trial"><div class="wrap trial-heading"><h2>来试试吧</h2>
 </div></div>
 <div class="band work"><div class="wrap trial-grid">
-<div class="controls"><div><p class="pane-label" id="style-label">字体样式</p><nav class="fonts" aria-labelledby="style-label"><button type="button" data-face="WenKai" class="active" aria-pressed="true"><span class="Wenkai">文楷</span></button><button type="button" data-face="Hei" aria-pressed="false"><span class="Sans">黑体</span></button><button type="button" data-face="Song" aria-pressed="false"><span class="Serif">宋体</span></button><button type="button" data-face="FangSong" aria-pressed="false"><span class="Zhuque">仿宋</span></button><button disabled><span class="Kai">楷体</span><small>开发中</small></button></nav></div>
+<div class="controls"><div><p class="pane-label font-heading"><span id="style-label">字体样式</span><span id="font-status" role="status" aria-live="polite"></span></p><nav class="fonts" aria-labelledby="style-label"><button type="button" data-face="WenKai" class="active" aria-pressed="true"><span class="Wenkai">文楷</span></button><button type="button" data-face="Hei" aria-pressed="false"><span class="Sans">黑体</span></button><button type="button" data-face="Song" aria-pressed="false"><span class="Serif">宋体</span></button><button type="button" data-face="FangSong" aria-pressed="false"><span class="Zhuque">仿宋</span></button><button disabled><span class="Kai">楷体</span><small>开发中</small></button></nav></div>
 <div class="font-size" role="group" aria-label="字号"><label for="size">字号</label><button id="smaller" aria-label="减小字号">−</button><input id="size" type="range" min="16" max="88" value="32"><button id="larger" aria-label="增大字号">+</button><output for="size" id="size-value">32 px</output></div>
 </div>
 <section id="paper" aria-label="文楷试排">
-<div id="font-status" role="status" aria-live="polite"></div>
 <div id="error" role="alert" hidden>未能正常显示拼音，请重新加载页面或更换浏览器。</div>
 <label class="pane-label" for="view">显示效果</label><div id="stage"><textarea class="ink" id="view" aria-label="自由试写" aria-describedby="trial-tip" rows="4"></textarea></div>
 </section>
@@ -106,6 +105,10 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <form method="dialog"><h2 id="support-title">请夜鹭吃条鱼<img src="heron.png" width="54" height="36" alt=""></h2><button aria-label="关闭赞助说明" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
 <p id="support-status">你的支持能让我花更多时间更新并维护夜鹭项目！</p>
 <a class="support-card" href="YeluPinyin-Support.png" target="_blank" rel="noopener noreferrer" aria-label="在新标签页查看微信赞赏和支付宝双码原图"><img src="YeluPinyin-Support.png" width="1600" height="1200" loading="lazy" alt="扫描二维码，请夜鹭吃条鱼。左侧为微信赞赏码，右侧为支付宝收款码。"></a>
+<div class="support-kofi" lang="en">
+<a href="https://ko-fi.com/drayzzz" target="_blank" rel="noopener noreferrer" aria-label="Buy me a fish on Ko-fi (opens in a new tab)"><img src="ko-fi.svg" width="242" height="46" alt="Buy me a fish on Ko-fi"></a>
+<p>Your support helps me maintain and improve Yelu Pinyin.</p>
+</div>
 <details class="support-notes" open>
 <summary>赞助须知</summary>
 <p>赞助完全自愿，不影响字体的获取、使用及商业授权。</p>

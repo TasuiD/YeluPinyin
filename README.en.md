@@ -311,9 +311,11 @@ Remove personal information before sharing a report.
 
 ### Buy the heron a fish <img src="website/heron.png" width="30" height="20" alt="">
 
-Your support gives me more time to update and maintain Yelu Pinyin.
-
 <a href="website/YeluPinyin-Support.png"><img src="website/YeluPinyin-Support.png" width="512" alt="Scan the left QR code with WeChat or the right one with Alipay."></a>
+
+<a href="https://ko-fi.com/drayzzz"><img src="website/ko-fi.svg" width="242" height="46" alt="Buy me a fish on Ko-fi"></a>
+
+Your support helps me maintain and improve Yelu Pinyin.
 
 <details open>
 <summary>About donations</summary>

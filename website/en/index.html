@@ -9,7 +9,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" type="image/png" href="../heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=204"></head><body>
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=206"></head><body>
 <svg style="display:none"><defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0116-4l2 3m0-6v6h-6M21 14a9 9 0 01-16 4l-2-3m0 6v-6h6"/></symbol>
@@ -50,7 +50,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 
 <div class="band" id="trial"><div class="wrap trial-heading"><h2>Try the fonts</h2></div></div>
 <div class="band work"><div class="wrap trial-grid">
-<div class="controls"><div><p class="pane-label" id="style-label">Typeface</p>
+<div class="controls"><div><p class="pane-label font-heading"><span id="style-label">Typeface</span><span id="font-status" role="status" aria-live="polite"></span></p>
 <nav class="fonts" aria-labelledby="style-label">
 <button type="button" data-face="WenKai" class="active" aria-pressed="true"><b lang="zh-CN" class="Wenkai">文楷</b><span>WenKai</span></button>
 <button type="button" data-face="Hei" aria-pressed="false"><b lang="zh-CN" class="Sans">黑体</b><span>Hei</span></button>
@@ -61,7 +61,6 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <div class="font-size" role="group" aria-label="Font size"><label for="size">Size</label><button id="smaller" aria-label="Decrease font size">−</button><input id="size" type="range" min="16" max="88" value="32"><button id="larger" aria-label="Increase font size">+</button><output for="size" id="size-value">32 px</output></div>
 </div>
 <section id="paper" aria-label="WenKai preview">
-<div id="font-status" role="status" aria-live="polite"></div>
 <div id="error" role="alert" hidden>Couldn’t display pinyin. Reload the page or try another browser.</div>
 <label class="pane-label" for="view">Preview</label><div id="stage"><textarea class="ink" id="view" lang="zh-CN" aria-describedby="trial-tip" rows="4"></textarea></div>
 </section>
@@ -124,9 +123,12 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </div></footer>
 <dialog id="support-dialog" aria-labelledby="support-title" aria-describedby="support-status">
 <form method="dialog"><h2 id="support-title">Buy the heron a fish<img src="../heron.png" width="54" height="36" alt=""></h2><button aria-label="Close donation details" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
-<p id="support-status">Your support gives me more time to update and maintain Yelu Pinyin.</p>
 <p>Scan the code on the left with WeChat or the one on the right with Alipay.</p>
 <a class="support-card" href="../YeluPinyin-Support.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size WeChat and Alipay QR codes in a new tab"><img src="../YeluPinyin-Support.png" width="1600" height="1200" loading="lazy" alt="Scan the left QR code with WeChat or the right one with Alipay."></a>
+<div class="support-kofi">
+<a href="https://ko-fi.com/drayzzz" target="_blank" rel="noopener noreferrer" aria-label="Buy me a fish on Ko-fi (opens in a new tab)"><img src="../ko-fi.svg" width="242" height="46" alt="Buy me a fish on Ko-fi"></a>
+<p id="support-status">Your support helps me maintain and improve Yelu Pinyin.</p>
+</div>
 <details class="support-notes" open>
 <summary>About donations</summary>
 <p>Donations are voluntary. You can download the fonts and use them for personal and commercial projects without donating.</p>

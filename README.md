@@ -337,6 +337,10 @@ Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
 <a href="website/YeluPinyin-Support.png"><img src="website/YeluPinyin-Support.png" width="512" alt="扫描二维码，请夜鹭吃条鱼。左侧为微信赞赏码，右侧为支付宝收款码。"></a>
 
+<a href="https://ko-fi.com/drayzzz"><img src="website/ko-fi.svg" width="242" height="46" alt="Buy me a fish on Ko-fi"></a>
+
+Your support helps me maintain and improve Yelu Pinyin.
+
 <details open>
 <summary>赞助须知</summary>
 
