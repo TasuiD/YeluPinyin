@@ -225,7 +225,7 @@ function startCarousel(){
  }
  // Each group holds the contours for a Hanzi and its attached reading.
  const head=$('.specimen')
- const picks=[...document.querySelectorAll('[data-show]')]
+ const order=['Song','Hei','FangSong','WenKai']
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
  const ns='http://www.w3.org/2000/svg'
  function vector(tag,attrs){
@@ -234,16 +234,15 @@ function startCarousel(){
   return node
  }
  const stage=vector('svg',{viewBox:'0 0 10800 3520',class:'land','aria-hidden':true})
- const slides=picks.map(button=>{
-  const slide=vector('g',{'data-slide':button.dataset.show})
+ const slides=order.map(key=>{
+  const slide=vector('g',{'data-slide':key})
   stage.append(slide)
   return slide
  })
  function buildSlide(i){
   const slide=slides[i]
   if(slide.childElementCount)return
-  const button=picks[i]
-  const key=button.dataset.show
+  const key=order[i]
   for(const [x,y,paths] of headlines[key]){
    const pair=vector('g',{transform:'translate(0 '+y+') scale(1 -1)'})
    for(const [dx,dy,d] of paths)pair.append(vector('path',{transform:'translate('+dx+' '+dy+')',d}))
@@ -254,17 +253,15 @@ function startCarousel(){
  const cursor=vector('rect',{width:37,height:1480,rx:10,class:'caret'})
  stage.append(cursor)
  head.replaceChild(stage,head.querySelector('noscript'))
- let index=0,clock,visible=true,userSelected=false,hovered=false
+ let index=0,clock,visible=true,userSelected=false
  const headlineLength=slides[0].children.length
  // Show the first title immediately. Subsequent slides keep the typing effect.
  let count=headlineLength
  function paintSlide(){
-  const key=picks[index].dataset.show
+  const key=order[index]
   const letters=headlines[key]
   const complete=count===letters.length
-  choices.style.setProperty('--selection',index)
   slides.forEach((group,i)=>group.classList.toggle('current',i===index))
-  picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
   Array.from(slides[index].children).forEach((pair,i)=>pair.style.visibility=i<count?'visible':'hidden')
   const [x,y]=count?letters[count-1]:[0,1480]
   cursor.setAttribute('x',x)
@@ -294,7 +291,7 @@ function startCarousel(){
  }
  function schedule(){
   clearTimeout(clock)
-  if(!headlines[picks[index].dataset.show]){
+  if(!headlines[order[index]]){
    loadOthers()
    return
   }
@@ -304,7 +301,7 @@ function startCarousel(){
   if(document.hidden || !visible || reduceMotion.matches)return
   if(count<headlineLength){
    clock=setTimeout(()=>{count++;schedule()},count===5?310:145)
-  }else if(!hovered){
+  }else{
    // Give a manually selected face more reading time before the next slide.
    clock=setTimeout(()=>{
     userSelected=false
@@ -315,35 +312,14 @@ function startCarousel(){
   }
  }
  function show(key){
-  const next=picks.findIndex(b=>b.dataset.show===key)
+  const next=order.indexOf(key)
+  if(next<0)return
   const same=userSelected && next===index
   index=next
   userSelected=true
   if(!same)count=0
   schedule()
  }
- const choices=$('.type-choices')
- picks.forEach(button=>{
-  button.addEventListener('pointerenter',event=>{
-   if(event.pointerType!=='mouse')return
-   hovered=true
-   show(button.dataset.show)
-  })
-  button.onclick=()=>show(button.dataset.show)
- })
- choices.addEventListener('pointerleave',()=>{
-  if(!hovered)return
-  hovered=false
-  userSelected=false
-  schedule()
- })
- choices.addEventListener('keydown',event=>{
-  if(!['ArrowRight','ArrowLeft'].includes(event.key))return
-  event.preventDefault()
-  const b=picks[(picks.indexOf(event.target)+(event.key==='ArrowRight'?1:-1)+picks.length)%picks.length]
-  b.focus()
-  show(b.dataset.show)
- })
  reduceMotion.addEventListener('change',schedule)
  document.addEventListener('visibilitychange',schedule)
  new IntersectionObserver(([entry])=>{
