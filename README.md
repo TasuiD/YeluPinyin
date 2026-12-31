@@ -281,11 +281,9 @@
 
 ### 字形来源
 
-宋体、黑体、仿宋分别使用思源宋体 SC、思源黑体 SC、朱雀仿宋作为正文基础。各款上游来源及署名见[宋体](licenses/fonts/Song/NOTICE.md)、[黑体](licenses/fonts/Hei/NOTICE.md)、[仿宋](licenses/fonts/FangSong/NOTICE.md)。
+**Dray Zhang** 在上游字体的基础上调整了拼音字母的轮廓、比例和位置，并开发了汉字与拼音的 OpenType 排版功能。
 
-夜鹭拼音文楷的汉字及基础字符基于[落霞孤鹜（LXGW）](https://github.com/lxgw)开发的[霞鹜文楷 GB（LXGW WenKai GB）](https://github.com/lxgw/LxgwWenKaiGB) Regular 1.530。
-
-拼音字形以日本字体厂商 [FONTWORKS](https://github.com/fontworks-fonts) 发布的 [Klee One](https://github.com/fontworks-fonts/Klee) 的拉丁字母为基础，由 Dray Zhang 针对汉语拼音排版进行轮廓、比例及位置调整，并完成相关字体工程及 OpenType 排版功能的开发。
+正文与拼音的字形来源见[下载表](#下载字体)，详细署名见[宋体](licenses/fonts/Song/NOTICE.md)、[黑体](licenses/fonts/Hei/NOTICE.md)、[仿宋](licenses/fonts/FangSong/NOTICE.md)和[文楷](licenses/fonts/WenKai/NOTICE.md)。
 
 ### 读音数据
 

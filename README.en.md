@@ -269,11 +269,9 @@ Do not sell the font files on their own. When modifying or redistributing them, 
 
 ### Type design
 
-Songti, Heiti and FangSong use Source Han Serif SC, Source Han Sans SC and Zhuque FangSong respectively for body text. See the source credits for [Songti](licenses/fonts/Song/NOTICE.md), [Heiti](licenses/fonts/Hei/NOTICE.md) and [FangSong](licenses/fonts/FangSong/NOTICE.md).
+**Dray Zhang** refined the outlines, proportions and placement of the pinyin letters and developed the OpenType features that position them above Chinese characters.
 
-The Chinese characters and basic glyphs in Yelu Pinyin WenKai come from [LXGW WenKai GB](https://github.com/lxgw/LxgwWenKaiGB) Regular 1.530 by [LXGW](https://github.com/lxgw).
-
-Dray Zhang adapted the Latin letters of [Klee One](https://github.com/fontworks-fonts/Klee), released by [FONTWORKS](https://github.com/fontworks-fonts), for WenKai’s pinyin. Zhang adjusted the outlines, proportions and placement of the letters and implemented the OpenType layout features.
+The [download table](#download-fonts) lists the source fonts for body text and pinyin. See the full credits for [Songti](licenses/fonts/Song/NOTICE.md), [Heiti](licenses/fonts/Hei/NOTICE.md), [FangSong](licenses/fonts/FangSong/NOTICE.md) and [WenKai](licenses/fonts/WenKai/NOTICE.md).
 
 ### Pronunciation data
 
