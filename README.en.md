@@ -1,6 +1,6 @@
 [简体中文](README.md) · **English**
 
-# ![Yelu Pinyin Project · Pinyin above Chinese characters, syllable by syllable and word by word](assets/brand/YeluPinyin-Mono.png)
+# ![Yelu Pinyin Font](assets/brand/en/YeluPinyin.png)
 
 Yelu Pinyin is an independent type design project that brings the conventions of Hanyu Pinyin into Chinese fonts. The fonts use OpenType to place pinyin above Chinese characters, mark tones, join syllables by word and handle erhua and punctuation.
 
@@ -11,6 +11,8 @@ Once installed, the fonts work offline without a plug-in.
 **[Try the fonts](https://tasuid.github.io/YeluPinyin/en/) · [Download](#download-fonts) · [Features](#features) · [Getting started](#getting-started) · [Licenses and credits](#licenses-and-credits) · [Feedback](#feedback) · [Support](#support)**
 
 ## Font family
+
+![夜鹭 in Heiti, Songti, FangSong, Kai (in development) and WenKai](assets/brand/en/YeluPinyin-Family.png)
 
 You can try all four released fonts online. Each can display pinyin by character or by word.
 
@@ -37,7 +39,7 @@ Each download includes a Regular TrueType font covering all 8,105 characters in 
 
 **Updating WenKai?** Remove the previous version first. Both versions use the same font name and internal version number.
 
-In FangSong, the tail of the pinyin letter *q* may touch the character 戚 below it. The examples on this page use WenKai.
+In FangSong, the tail of the pinyin letter *q* may touch the character 戚 below it. The specimens show Heiti, Songti, FangSong, Kai and WenKai. Kai is still in development.
 
 Unzip the package and open `README.txt` for a quick start. The English guide is `UserGuide.en.html` and the Chinese guide is `使用手册_UserGuide.html`. The font is in `字体_fonts/`. Licenses and third-party notices are in `许可证_licenses/`.
 
@@ -48,6 +50,8 @@ Keep the copyright notices and licenses with the fonts when redistributing them.
 All public versions are available on the [Releases page](https://github.com/TasuiD/YeluPinyin/releases).
 
 ## Features
+
+![Contextual readings, manual annotation, initial capitals, erhua and pinyin by word. The same sentence is shown with pinyin by character and by word.](assets/brand/en/YeluPinyin-Features.png)
 
 ### Automatic pinyin
 
@@ -60,7 +64,7 @@ The fonts display a reading above each of the 8,105 characters in the standard l
 | Level 3 | 1,605 |
 | Total | 8,105 |
 
-![Automatic pinyin above 春眠不觉晓](assets/images/wenkai/01-automatic.png)
+![Automatic pinyin above 春眠不觉晓](assets/images/specimens/en/01-automatic.png)
 
 ### Characters with multiple readings
 
@@ -75,7 +79,7 @@ The fonts use 1,041 built-in phrase rules to choose readings in context. For exa
 
 The rules are still being expanded and reviewed. Check readings in unfamiliar words and unusual contexts.
 
-![Different readings of 长 and 着 in 长短, 长大, 笑着 and 睡着](assets/images/wenkai/02-readings.png)
+![Different readings of 长 and 着 in 长短, 长大, 笑着 and 睡着](assets/images/specimens/en/02-readings.png)
 
 ### Choose a pronunciation
 
@@ -83,31 +87,31 @@ Type a period, the syllable and a tone number immediately after the character. A
 
 You can specify any of the four tones or the neutral tone, type syllables containing ü and capitalize the first letter.
 
-![The commands 行.xing2 and 行.hang2 give the same character two different readings](assets/images/wenkai/03-manual.png)
+![The commands 行.xing2 and 行.hang2 give the same character two different readings](assets/images/specimens/en/03-manual.png)
 
 ### Capital letters
 
 Capitalize the first letter of the syllable in a command. For example, `北.Bei3京` puts *Běi* above 北.
 
-![Lowercase and capitalized pinyin in 北京 and 北.Bei3京](assets/images/wenkai/04-case.png)
+![Lowercase and capitalized pinyin in 北京 and 北.Bei3京](assets/images/specimens/en/04-case.png)
 
 ### Erhua
 
 When 儿 adds an *r* sound to the preceding syllable, type `.r` immediately after 儿. The font adds *r* to the end of that syllable and keeps 儿 in the Chinese text.
 
-![Erhua in 花儿, 花儿.r and 门儿.r清](assets/images/wenkai/05-erhua.png)
+![Erhua in 花儿, 花儿.r and 门儿.r清](assets/images/specimens/en/05-erhua.png)
 
 ### Automatic syllable widths
 
 When long syllables sit next to each other, the font can use narrower pinyin glyphs to give them more room.
 
-![Pinyin widths in 长江 and 长城](assets/images/wenkai/06-width.png)
+![Pinyin widths in 长江 and 长城](assets/images/specimens/en/06-width.png)
 
 ### Join syllables by word
 
 Mark the end of each word with a slash. The font joins syllables within the word, leaves space between words and adjusts the spacing of the Chinese characters beneath them.
 
-![Pinyin by character and by word in 北京大学](assets/images/wenkai/07-words.png)
+![Pinyin by character and by word in 北京大学](assets/images/specimens/en/07-words.png)
 
 ### Pinyin punctuation
 
@@ -117,13 +121,13 @@ When you mark word boundaries, the font can add three kinds of punctuation.
 - Type `.-` to add a hyphen.
 - Type `.·` to mark a neutral tone with a middle dot.
 
-![Punctuation with and without word boundaries in 烧鹅, 西安, 豆腐, 中小学 and 粤港澳](assets/images/wenkai/08-pinyin-punctuation.png)
+![Punctuation with and without word boundaries in 烧鹅, 西安, 豆腐, 中小学 and 粤港澳](assets/images/specimens/en/08-pinyin-punctuation.png)
 
 ### Chinese punctuation
 
 The fonts adjust the width and position of full-width punctuation, bring quotation marks closer to the enclosed text and align pairs of em dashes.
 
-![Quotation marks, a double em dash and full-width punctuation in 她说：“听——下雨了！”](assets/images/wenkai/09-chinese-punctuation.png)
+![Quotation marks, a double em dash and full-width punctuation in 她说：“听——下雨了！”](assets/images/specimens/en/09-chinese-punctuation.png)
 
 **[English user guide](https://tasuid.github.io/YeluPinyin/en/guide.html) · [Full feature reference and examples in Chinese](docs/Features.md)**
 

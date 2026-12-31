@@ -1,6 +1,6 @@
 **简体中文** · [English](README.en.md)
 
-# ![夜鹭拼音项目 · Yelu Pinyin Project — 用字体实现汉语拼音的规范排版，逐字注音与分词连写对照](assets/brand/YeluPinyin-Mono.png)
+# ![夜鹭拼音字体 · 用字体实现汉语拼音的规范排版](assets/brand/zh/YeluPinyin.png)
 
 夜鹭拼音是一项基于个人学习与实践开展的字体设计与开发实验。以汉语拼音相关标准和规范文件为依据，通过字体设计与 OpenType 技术，实现汉字注音、分词连写、声调标注、儿化音及拼音标点等排版功能。
 
@@ -11,6 +11,8 @@
 **[在线试用](https://tasuid.github.io/YeluPinyin/) · [下载字体](#下载字体) · [功能说明](docs/Features.md) · [使用方法](#使用方法) · [许可与致谢](#许可与致谢) · [问题反馈](#问题反馈) · [赞助](#赞助)**
 
 ## 字体家族
+
+![同样的「夜鹭」两字，分别用黑体、宋体、仿宋、楷体（开发中）和文楷排印](assets/brand/zh/YeluPinyin-Family.png)
 
 宋体、黑体、仿宋和文楷均可在线试排，支持逐字注音与分词连写。
 
@@ -35,7 +37,7 @@
 
 [黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
 
-仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文功能示例图使用文楷。
+仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文样张使用黑体、宋体、仿宋、楷体和文楷。楷体仍在开发中，暂未发布。
 
 文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。
 
@@ -49,6 +51,8 @@
 
 ## 功能特性
 
+![多音字自动识别、手动标注、首字母大写、儿化音和分词连写。以「小明听着音乐，快乐地唱着歌儿。」对照逐字注音与分词连写。](assets/brand/zh/YeluPinyin-Features.png)
+
 ### 自动注音
 
 覆盖《通用规范汉字表》全部 8,105 个汉字，在汉字上方自动显示汉语拼音。
@@ -60,7 +64,7 @@
 | 三级字表 | 1,605 |
 | 合计 | 8,105 |
 
-![春眠不觉晓的自动注音效果](assets/images/wenkai/01-automatic.png)
+![春眠不觉晓的自动注音效果](assets/images/specimens/zh/01-automatic.png)
 
 ### 多音字识别
 
@@ -77,7 +81,7 @@
 
 词组规则仍在持续整理和完善，未收录的词语及特殊语境可能出现读音错误。
 
-![长短、长大、笑着、睡着中长和着的读音对比](assets/images/wenkai/02-readings.png)
+![长短、长大、笑着、睡着中长和着的读音对比](assets/images/specimens/zh/02-readings.png)
 
 ### 手动指定读音
 
@@ -87,11 +91,11 @@
 
 手动指定的读音优先于自动注音结果。
 
-![行.xing2 和行.hang2 指定不同读音](assets/images/wenkai/03-manual.png)
+![行.xing2 和行.hang2 指定不同读音](assets/images/specimens/zh/03-manual.png)
 
 ### 拼音首字母大写
 
-![北京与北.Bei3京的拼音首字母大小写对比](assets/images/wenkai/04-case.png)
+![北京与北.Bei3京的拼音首字母大小写对比](assets/images/specimens/zh/04-case.png)
 
 ### 儿化音
 
@@ -99,13 +103,13 @@
 
 在需要儿化的「儿」字后添加 `.r`，可以将儿化标记 `r` 合并至前一个拼音音节末尾，同时保留正文中的「儿」字。
 
-![花儿与花儿.r、门儿.r清的儿化音对比](assets/images/wenkai/05-erhua.png)
+![花儿与花儿.r、门儿.r清的儿化音对比](assets/images/specimens/zh/05-erhua.png)
 
 ### 拼音宽度自适应
 
 根据相邻拼音音节的长度，自动调整部分拼音字形的宽度，改善较长音节连续出现时的排版间距。
 
-![长江与长城的拼音宽度自适应效果](assets/images/wenkai/06-width.png)
+![长江与长城的拼音宽度自适应效果](assets/images/specimens/zh/06-width.png)
 
 ### 分词连写
 
@@ -113,7 +117,7 @@
 
 词内拼音连写，词间保留适当间距，同时调整汉字与拼音之间的排列关系。
 
-![北京大学的分词连写和逐字注音对比](assets/images/wenkai/07-words.png)
+![北京大学的分词连写和逐字注音对比](assets/images/specimens/zh/07-words.png)
 
 ### 拼音标点
 
@@ -123,13 +127,13 @@
 - 手动添加连接号。
 - 手动添加轻声标记。
 
-![烧鹅、西安、豆腐、中小学、粤港澳在连写和非连写时的拼音标点对比](assets/images/wenkai/08-pinyin-punctuation.png)
+![烧鹅、西安、豆腐、中小学、粤港澳在连写和非连写时的拼音标点对比](assets/images/specimens/zh/08-pinyin-punctuation.png)
 
 ### 中文标点排版
 
 针对汉字与拼音组合排版的特点，调整中文全宽标点的字宽及位置，优化引号与正文之间的间距，并适配连续双破折号的显示。
 
-![她说：“听——下雨了！”的引号、双破折号及全宽标点排版](assets/images/wenkai/09-chinese-punctuation.png)
+![她说：“听——下雨了！”的引号、双破折号及全宽标点排版](assets/images/specimens/zh/09-chinese-punctuation.png)
 
 **[查看完整功能说明及输入示例 →](docs/Features.md)**
 
@@ -289,7 +293,7 @@
 
 Unicode 数据采用 [Unicode License v3](licenses/data/Unicode-LICENSE.txt)。
 
-多音字词组规则由夜鹭拼音项目自行编写。
+夜鹭拼音字体的多音字词组规则由作者自行编写。
 
 ### 相关文件
 
