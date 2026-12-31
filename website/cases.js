@@ -6,7 +6,7 @@ const automatic=[
 ]
 const manual=[
  localize('指定读音','Choose a pronunciation'),
- localize('在汉字后依次输入半角句点、拼音音节和声调数字，中间不加空格。指定的读音优先于自动注音。','Type a period (.) right after the character, then the syllable and tone number, with no spaces. This overrides the automatic reading.')
+ localize('在汉字后依次输入半角句点、拼音音节和声调数字，中间不加空格。若指令仍显示或读音未改变，请检查格式和软件兼容性。','Type a period (.) right after the character, then the syllable and tone number, with no spaces. If the command stays visible or the reading does not change, check the format and app support.')
 ]
 const lessons=[
  [
@@ -37,7 +37,7 @@ const erhua=[
 ]
 const words=[
  localize('分词连写','Join syllables by word'),
- localize('半角斜杠 / 标记词尾。词内各音节连写，词与词之间保留间距。','Type a slash (/) at the end of each word. The font joins the syllables within each word and leaves a space between words.'),
+ localize('半角斜杠 / 标记词尾。生效时，词内拼音连写，词间留有空隙。即使手动注音正常，也请单独测试连写。','Type a slash (/) at the end of each word. Check that syllables join within each word and the slashes disappear, even if manual readings already work.'),
  '温故/而/知新/，可以/为.wei2/师/矣/。'
 ]
 const punctuation=[

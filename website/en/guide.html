@@ -9,7 +9,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="zh-CN" href="../guide.html">
 <link rel="icon" type="image/png" href="../heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=210"></head><body>
+<link rel="stylesheet" href="../style.css?v=2"><link rel="stylesheet" href="../try.css?v=211"></head><body>
 <header><div class="mast">
 <a class="brand" href="index.html#intro"><img src="../heron.png" width="48" height="32" alt=""><strong lang="zh-CN">夜鹭拼音字体</strong><b lang="en">Yelu Pinyin Font</b></a>
 <div id="site-nav" role="navigation" aria-label="Main navigation"><a href="index.html#intro">About</a><a href="index.html#trial">Try it</a><a href="index.html#features">Features</a><a href="guide.html" aria-current="page">Guide</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
@@ -29,6 +29,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <article id="panel-usage" role="tabpanel" aria-labelledby="tab-usage" tabindex="0">
 <h1>Yelu Pinyin</h1>
 <p class="guide-version">Heiti v0.201 · Songti, FangSong and WenKai v0.200</p>
+<p class="compat-note" role="note"><strong>Even when automatic pinyin works, manual readings and word-based pinyin may fail in many apps.</strong> Compatibility still needs testing across apps and versions. Before laying out a document, run both checks below in the app you plan to use.</p>
 <h2>Download a font</h2>
 <p>Choose Songti, Heiti, FangSong or WenKai in the <a href="index.html#downloads">downloads section</a>. Unzip the file and open the <code>字体_fonts</code> folder to find the TTF file.</p>
 <p><strong>Updating WenKai?</strong> Remove the previous version first. Both versions use the same font name and internal version number.</p>
@@ -42,8 +43,9 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <h2>Show pinyin above each character</h2>
 <p>Type or paste Chinese text into an app that supports OpenType. Select the text and choose the font you installed, such as <strong>Yelu Pinyin Song</strong> (<span lang="zh-CN">夜鹭拼音宋</span>). Pinyin appears above the characters automatically.</p>
 <p>Try <code lang="zh-CN">银行行长，步行上班。</code> Look for <em>háng</em> above <span lang="zh-CN">行</span> in <span lang="zh-CN">银行</span> (bank) and <em>xíng</em> in <span lang="zh-CN">步行</span> (walk).</p>
-<h2>Choose a pronunciation</h2>
+<h2>Set a reading manually</h2>
 <p>The font uses built-in phrase rules to choose a reading. To override it, type a period <code>.</code> immediately after the character, followed by the pinyin syllable and a tone number. Use an English keyboard and leave no spaces.</p>
+<p><strong>Check manual readings.</strong> Type <code lang="zh-CN" style="white-space:nowrap">行.hang2</code> and apply a Yelu Pinyin font to the entire string. You should see <em>háng</em> above <span lang="zh-CN">行</span>. The command <code>.hang2</code> should be hidden.</p>
 <dl>
 <dt>Reading</dt><dd>Type <code lang="zh-CN">龟.jun1裂</code> to give <span lang="zh-CN">龟</span> the reading <em>jūn</em>.</dd>
 <dt>Tones</dt><dd>Use <code>1 2 3 4</code> for the four tones and <code>0</code> for the neutral tone, as in <code lang="zh-CN">吗.ma0</code>.</dd>
@@ -53,13 +55,14 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </dl>
 <h2>Join syllables by word</h2>
 <p>Type a forward slash <code>/</code> at the end of each word. The font joins the pinyin syllables within each word and adds space between words.</p>
+<p><strong>Check word-based pinyin.</strong> Type <code lang="zh-CN" style="white-space:nowrap">北京/大学/</code> and apply a Yelu Pinyin font to the entire string. The pinyin should read <em>běijīng dàxué</em>, with a space only between the two words. Both slashes should be hidden.</p>
 <p><code lang="zh-CN"><span style="white-space:nowrap">温故/而/知新/，</span><wbr><span style="white-space:nowrap">可以/为.wei2/师/矣/。</span></code></p>
 <p><strong>Line breaks.</strong> A slash marks the end of a word. Your app may still split the word across two lines, breaking up the pinyin. Check both sides of each line break. If needed, insert a manual line break after a slash.</p>
 <p>Pinyin punctuation works only when you mark word boundaries. The font adds an apostrophe where needed, as in <code lang="zh-CN" style="white-space:nowrap">烧鹅/</code>. Use <code lang="zh-CN" style="white-space:nowrap">豆腐.·/</code> to mark a neutral tone with a dot and <code lang="zh-CN" style="white-space:nowrap">中.-小学/</code> to insert a hyphen.</p>
 <h2>Check the layout and readings</h2>
 <p>If the pinyin gets cut off or overlaps the line above, increase the line spacing. If you see periods, tone numbers or slashes, apply the same Yelu Pinyin font to the characters and commands. Check for extra spaces and full-width punctuation or digits.</p>
 <p>Commands stay in the document. They may reappear if you change fonts or use an app that lacks the required OpenType support. Keep a separate copy of the original text without commands.</p>
-<p>Before teaching or publishing, check the readings in context, especially characters with multiple readings, neutral tones and pronunciation changes in connected speech. After exporting to PDF, check the pinyin, line breaks and punctuation again.</p>
+<p>Before teaching or publishing, check the readings in context, especially characters with multiple readings, neutral tones and pronunciation changes in connected speech. Open the exported PDF or other final file and check the manual readings, word spacing, line breaks and punctuation. Make sure the commands are still hidden.</p>
 <h2>Frequently asked questions</h2>
 <details>
 <summary>Why can’t I find the font after installing it?</summary>
@@ -75,7 +78,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </details>
 <details>
 <summary>Why can I still see letters, digits or slashes?</summary>
-<p>Check the command format, apply the same font to the characters and commands, and make sure your app supports the required OpenType features.</p>
+<p>Check the command format, half-width characters and font settings. If the commands are still visible, your app may lack the required OpenType support. Test manual readings and word-based pinyin separately.</p>
 </details>
 <details>
 <summary>Why is the pinyin cut off or overlapping the line above?</summary>
@@ -87,7 +90,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </details>
 <details>
 <summary>Can I copy text with pinyin into another app?</summary>
-<p>Yes. The clipboard carries the Chinese characters and any commands. The font generates the pinyin, so you’ll need the same font installed and selected in the other app to see it.</p>
+<p>Yes. You copy the Chinese characters and commands. The font generates the pinyin. Select the same font in the other app and check manual readings and word-based pinyin again.</p>
 </details>
 <details>
 <summary>Can I use these fonts in commercial publications?</summary>

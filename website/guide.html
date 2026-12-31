@@ -8,7 +8,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <link rel="alternate" hreflang="en" href="en/guide.html">
 <link rel="icon" type="image/png" href="heron.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=210"></head><body>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="try.css?v=211"></head><body>
 <header><div class="mast">
 <a class="brand" href="index.html#intro"><img src="heron.png" width="48" height="32" alt=""><strong>夜鹭拼音字体</strong><b lang="en">Yelu Pinyin Font</b></a>
 <div id="site-nav" role="navigation" aria-label="主导航"><a href="index.html#intro">简介</a><a href="index.html#trial">试排</a><a href="index.html#features">功能</a><a href="guide.html" aria-current="page">使用说明</a><a class="mobile-github" href="https://github.com/TasuiD/YeluPinyin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源仓库">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
@@ -28,6 +28,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <article id="panel-usage" role="tabpanel" aria-labelledby="tab-usage" tabindex="0">
 <h1>夜鹭拼音</h1>
 <p class="guide-version">黑体 v0.201　·　宋体、仿宋、文楷 v0.200</p>
+<p class="compat-note" role="note"><strong>即使自动注音正常，手动注音和分词连写在许多软件环境中仍可能不生效。</strong>不同软件和版本的兼容性仍待逐项测试。正式排版前，请在所用软件中分别完成下文的两项自测。</p>
 <h2>下载字体</h2>
 <p>前往<a href="index.html#downloads">下载区</a>，选择宋体、黑体、仿宋或文楷。解压下载包，打开 <code>字体_fonts</code> 文件夹，找到其中的 TTF 文件。</p>
 <p>文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。</p>
@@ -41,8 +42,9 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 <h2>选用字体与自动注音</h2>
 <p>在支持 OpenType 的软件中输入或粘贴汉字，选中文字，选择已安装的字体，例如「夜鹭拼音宋」或「Yelu Pinyin Song」。拼音会显示在汉字上方。</p>
 <p>输入「银行行长，步行上班。」检查注音。「银行」中的「行」应读 háng，「步行」中的「行」应读 xíng。</p>
-<h2>指定读音</h2>
-<p>字体根据已收录的词组选择读音。要手动指定读音，在汉字后连续输入半角句点、拼音音节和声调数字。指定读音优先于自动注音。</p>
+<h2>手动注音</h2>
+<p>在汉字后连续输入半角句点、拼音音节和声调数字。指令生效时，指定读音优先于自动注音。</p>
+<p><strong>手动注音自测</strong>　输入 <code style="white-space:nowrap">行.hang2</code>，选中整段并应用夜鹭拼音字体。「行」上方应显示 háng，正文中不应出现 <code>.hang2</code>。</p>
 <dl>
 <dt>多音字</dt><dd><code>龟.jun1裂</code> 中的「龟」读 jūn。</dd>
 <dt>声调</dt><dd><code>1 2 3 4</code> 分别表示一至四声，<code>0</code> 表示轻声，如 <code>吗.ma0</code>。</dd>
@@ -52,13 +54,14 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </dl>
 <h2>分词连写</h2>
 <p>在每个词末尾输入半角斜杠 <code>/</code>。词内拼音连写，词间保留空隙。</p>
+<p><strong>分词连写自测</strong>　输入 <code style="white-space:nowrap">北京/大学/</code>，选中整段并应用夜鹭拼音字体。拼音应按词连写为 běijīng dàxué，正文中不应出现斜杠。</p>
 <p><code><span style="white-space:nowrap">温故/而/知新/，</span><wbr><span style="white-space:nowrap">可以/为.wei2/师/矣/。</span></code></p>
 <p><strong>换行</strong>　斜杠只标记词尾，不能保证排版软件按词换行。自动换行可能将同一个词拆到两行，影响拼音连写。请检查行末和下一行开头，必要时在词尾的斜杠后手动换行。</p>
 <p>拼音标点仅在分词连写时生效。隔音符号按需自动添加，如 <code style="white-space:nowrap">烧鹅/</code>。用 <code style="white-space:nowrap">豆腐.·/</code> 标记轻声，用 <code style="white-space:nowrap">中.-小学/</code> 添加连接号。</p>
 <h2>排版与校对</h2>
 <p>如果拼音被裁切或与上一行重叠，请增大行距。若句点、声调数字或斜杠直接显示，请检查标记与汉字是否使用同一款拼音字体，标记中是否混入全角字符或空格。</p>
 <p>拼音标记会保留在文档中。更换字体或使用不支持相关 OpenType 功能的软件时，标记可能直接显示。建议另存一份未加标记的原文。</p>
-<p>用于教学、出版前，请结合语境核对多音字、轻声和语流音变。导出 PDF 后，再检查拼音、换行及标点位置。</p>
+<p>用于教学、出版前，请结合语境核对多音字、轻声和语流音变。导出 PDF 等文件后，请打开成品，复核手动指定的读音、词内连写、换行和标点，并确认输入标记没有重新显示。</p>
 <h2>常见问题</h2>
 <details>
 <summary>为什么安装后找不到字体？</summary>
@@ -74,7 +77,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </details>
 <details>
 <summary>为什么输入的字母、数字或斜杠直接显示出来了？</summary>
-<p>请检查输入格式是否正确，汉字与拼音标记是否使用相同字体，以及排版软件是否支持相关 OpenType 功能。</p>
+<p>请检查输入格式、半角字符和字体设置。若设置正确但标记仍然可见，当前软件可能不支持相应的 OpenType 功能。请分别测试手动注音和分词连写。</p>
 </details>
 <details>
 <summary>为什么拼音被裁切或与上一行重叠？</summary>
@@ -86,7 +89,7 @@ document.documentElement.classList.toggle('dark', document.documentElement.datas
 </details>
 <details>
 <summary>可以将带拼音的文字复制到其他软件吗？</summary>
-<p>可以。拼音由字体生成，复制的文本仍为汉字及相关标记。目标软件需要安装并选用相应字体，才能显示相同的排版效果。</p>
+<p>可以。复制的是汉字和输入标记，拼音由字体生成。在目标软件中选择同一款字体后，仍需重新检查手动注音和分词连写是否生效。</p>
 </details>
 <details>
 <summary>可以用于商业出版吗？</summary>

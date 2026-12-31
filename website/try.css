@@ -56,6 +56,13 @@ p{margin:0}
 .warn svg{flex:none;width:1.25em;height:1.25em;margin-top:.32em}
 .warn + .warn{margin-top:4px}
 .trial-notices{background:#fff1bd}
+.compat-note{color:var(--ink);border-inline-start:3px solid #e58d2b;padding-inline-start:12px;font:400 14px/1.7 var(--ui-font)}
+.trial-heading .compat-note{margin:14px 0 0}
+.compat-note strong,.trial-notices strong{font-weight:650}
+.compat-note a{display:inline;text-decoration:underline;text-underline-offset:3px}
+.compat-note a:hover{background:transparent}
+.dark .compat-note{border-color:#ffa44c}
+.display-note code{white-space:nowrap}
 .trial-notices .wrap{padding:16px 20px}
 .trial-notices .warn{color:#493c16}
 .trial-notices .warn:first-child{margin-top:0}

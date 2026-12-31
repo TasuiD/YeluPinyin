@@ -8,13 +8,17 @@ In an app that supports the required OpenType features, type or select Chinese t
 
 Once installed, the fonts work offline without a plug-in.
 
+> [!IMPORTANT]
+> **Manual readings and word-based pinyin may fail in many apps, even when automatic pinyin works.**
+> Compatibility still needs testing across operating systems, apps and versions. The web preview may differ from your local results. [Test both features separately](#compatibility-check) before using them in a document.
+
 **[Try the fonts](https://tasuid.github.io/YeluPinyin/en/) · [Download](#download-fonts) · [Features](#features) · [Getting started](#getting-started) · [Licenses and credits](#licenses-and-credits) · [Feedback](#feedback) · [Support](#support)**
 
 ## Font family
 
 ![夜鹭 in Heiti, Songti, FangSong, Kai (in development) and WenKai](assets/brand/en/YeluPinyin-Family.png)
 
-You can try all four released fonts online. Each can display pinyin by character or by word.
+Try the four released fonts online to compare pinyin by character and by word.
 
 | Font | Chinese name | Version | Availability |
 |---|---|---|---|
@@ -25,6 +29,8 @@ You can try all four released fonts online. Each can display pinyin by character
 | Yelu Pinyin Kai | 夜鹭拼音楷 | — | In development |
 
 ## Download fonts
+
+**Compatibility varies by app and version.** After installing the font, [test manual readings and word-based pinyin](#compatibility-check) before marking up a full document.
 
 Each download includes a Regular TrueType font covering all 8,105 characters in the *Table of General Standard Chinese Characters* (通用规范汉字表), offline guides in English and Chinese, nine typeset specimens and the license files.
 
@@ -83,9 +89,9 @@ The rules are still being expanded and reviewed. Check readings in unfamiliar wo
 
 ### Choose a pronunciation
 
-Type a period, the syllable and a tone number immediately after the character. A manual reading takes priority over the automatic one. This is useful for names, places and classical Chinese.
+Type a period, the syllable and a tone number immediately after the character. When the command works, it overrides the automatic reading. This is useful for names, places and classical Chinese.
 
-You can specify any of the four tones or the neutral tone, type syllables containing ü and capitalize the first letter.
+You can specify any of the four tones or the neutral tone, type syllables containing ü and capitalize the first letter. If `.hang2` stays visible or the reading does not change, [check manual readings](#compatibility-check).
 
 ![The commands 行.xing2 and 行.hang2 give the same character two different readings](assets/images/specimens/en/03-manual.png)
 
@@ -109,7 +115,7 @@ When long syllables sit next to each other, the font can use narrower pinyin gly
 
 ### Join syllables by word
 
-Mark the end of each word with a slash. The font joins syllables within the word, leaves space between words and adjusts the spacing of the Chinese characters beneath them.
+Mark the end of each word with a slash. The syllables within each word should join, with a space between words. [Test word-based pinyin separately](#compatibility-check) even if manual readings work.
 
 ![Pinyin by character and by word in 北京大学](assets/images/specimens/en/07-words.png)
 
@@ -154,6 +160,21 @@ Paste these lines into your document.
 Pinyin appears above the characters. The font uses its phrase rules to select the reading of each character in context.
 
 ### 4. Adjust the readings and layout
+
+#### Compatibility check
+
+Try each example in the app you plan to use. Apply the same Yelu Pinyin font to the entire string, including the letters, digits and punctuation.
+
+| Feature | Input | Expected result |
+|---|---|---|
+| Manual reading | `行.hang2` | **háng** appears above 行. The command `.hang2` is hidden. |
+| Word-based pinyin | `北京/大学/` | **běijīng dàxué** appears with a space only between the words. Both slashes are hidden. |
+
+If a command stays visible, a reading does not change or syllables remain separate, check the punctuation and font settings. If that does not help, your app or version may lack support. Keep a clean copy of the original and test before marking up the full document.
+
+**Check the exported file too.** Review the readings and word spacing, and make sure the commands remain hidden. Repeat both checks when you switch apps or versions.
+
+#### Command examples
 
 Add commands directly after the characters you want to change.
 
@@ -210,7 +231,7 @@ Yelu Pinyin uses OpenType glyph substitution (GSUB) and positioning (GPOS) to pl
 
 Tests in HarfBuzz and Apple Core Text covered 8,105 characters and 6,570 examples of words and joined syllables per font. No quotation marks touched the pinyin in these tests.
 
-OpenType support varies by operating system, app and layout engine. Even apps that use the same engine may divide text into runs differently, substitute fallback fonts or apply different line spacing and layout settings.
+These tests covered quotation marks only. Some apps may separate a command from its character or use a fallback font for letters and symbols. Compatibility with manual readings and word-based pinyin still needs testing across apps and versions.
 
 ## Known limitations
 
@@ -229,7 +250,7 @@ OpenType support varies by operating system, app and layout engine. Even apps th
 - Automatic line breaks can split a word and disrupt its pinyin.
 - Commands written entirely in uppercase are unsupported.
 - Periods and slashes after Chinese characters can trigger commands.
-- Some apps may display incomplete pinyin or leave commands visible.
+- Manual readings and word-based pinyin can fail independently. Check other commands you use, including capitalization, erhua and pinyin punctuation.
 
 The font draws the automatic pinyin. Copying the underlying text does not copy those readings.
 
