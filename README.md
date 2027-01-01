@@ -23,9 +23,9 @@
 | 字体名称 | 英文名称 | 当前版本 | 状态 |
 |---|---|---|---|
 | 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
-| 夜鹭拼音黑 | Yelu Pinyin Hei | v0.201 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
-| 夜鹭拼音宋 | Yelu Pinyin Song | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
-| 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+| 夜鹭拼音黑 | Yelu Pinyin Hei | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
+| 夜鹭拼音宋 | Yelu Pinyin Song | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
+| 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
 | 夜鹭拼音楷 | Yelu Pinyin Kai | — | 开发中 |
 
 ## 下载字体
@@ -36,12 +36,12 @@
 
 | 字体 | 正文 | 拼音 | 下载 |
 |---|---|---|---|
-| [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
-| [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
-| [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+| [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
+| [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
+| [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
 | [夜鹭拼音文楷](licenses/fonts/WenKai/NOTICE.md) | 霞鹜文楷 GB | Klee One | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 
-[黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
+[黑体、宋体、仿宋 v0.202 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.202) · [黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
 
 仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文样张使用黑体、宋体、仿宋、楷体和文楷。楷体仍在开发中，暂未发布。
 

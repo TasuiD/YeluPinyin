@@ -23,9 +23,9 @@ Try the four released fonts online to compare pinyin by character and by word.
 | Font | Chinese name | Version | Availability |
 |---|---|---|---|
 | Yelu Pinyin WenKai | 夜鹭拼音文楷 | v0.200 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
-| Yelu Pinyin Hei | 夜鹭拼音黑 | v0.201 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
-| Yelu Pinyin Song | 夜鹭拼音宋 | v0.200 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
-| Yelu Pinyin FangSong | 夜鹭拼音仿宋 | v0.200 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+| Yelu Pinyin Hei | 夜鹭拼音黑 | v0.202 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
+| Yelu Pinyin Song | 夜鹭拼音宋 | v0.202 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
+| Yelu Pinyin FangSong | 夜鹭拼音仿宋 | v0.202 | [Download](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
 | Yelu Pinyin Kai | 夜鹭拼音楷 | — | In development |
 
 ## Download fonts
@@ -36,12 +36,12 @@ Each download includes a Regular TrueType font covering all 8,105 characters in 
 
 | Font | Body text | Pinyin | Download |
 |---|---|---|---|
-| [Yelu Pinyin Song](licenses/fonts/Song/NOTICE.md) | Source Han Serif SC | Source Serif 4 | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinSong-v0.200.zip) |
-| [Yelu Pinyin Hei](licenses/fonts/Hei/NOTICE.md) | Source Han Sans SC | Source Han Sans SC | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.201/YeluPinyinHei-v0.201.zip) |
-| [Yelu Pinyin FangSong](licenses/fonts/FangSong/NOTICE.md) | Zhuque FangSong | Crimson Pro | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinFangSong-v0.200.zip) |
+| [Yelu Pinyin Song](licenses/fonts/Song/NOTICE.md) | Source Han Serif SC | Source Serif 4 | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
+| [Yelu Pinyin Hei](licenses/fonts/Hei/NOTICE.md) | Source Han Sans SC | Source Han Sans SC | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
+| [Yelu Pinyin FangSong](licenses/fonts/FangSong/NOTICE.md) | Zhuque FangSong | Crimson Pro | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
 | [Yelu Pinyin WenKai](licenses/fonts/WenKai/NOTICE.md) | LXGW WenKai GB | Klee One | [ZIP](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
 
-[Heiti v0.201 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [Family v0.200 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
+[Heiti, Songti and FangSong v0.202 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.202) · [Heiti v0.201 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [Family v0.200 release notes](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
 
 **Updating WenKai?** Remove the previous version first. Both versions use the same font name and internal version number.
 
