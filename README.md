@@ -22,7 +22,7 @@
 
 | 字体名称 | 英文名称 | 当前版本 | 状态 |
 |---|---|---|---|
-| 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.200 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
+| 夜鹭拼音文楷 | Yelu Pinyin WenKai | v0.203 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.203/YeluPinyinWenKai-v0.203.zip) |
 | 夜鹭拼音黑 | Yelu Pinyin Hei | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
 | 夜鹭拼音宋 | Yelu Pinyin Song | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
 | 夜鹭拼音仿宋 | Yelu Pinyin FangSong | v0.202 | [下载](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
@@ -39,13 +39,13 @@
 | [夜鹭拼音宋](licenses/fonts/Song/NOTICE.md) | 思源宋体 SC | Source Serif 4 | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinSong-v0.202.zip) |
 | [夜鹭拼音黑](licenses/fonts/Hei/NOTICE.md) | 思源黑体 SC | 思源黑体 SC | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinHei-v0.202.zip) |
 | [夜鹭拼音仿宋](licenses/fonts/FangSong/NOTICE.md) | 朱雀仿宋 | Crimson Pro | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.202/YeluPinyinFangSong-v0.202.zip) |
-| [夜鹭拼音文楷](licenses/fonts/WenKai/NOTICE.md) | 霞鹜文楷 GB | Klee One | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.200/YeluPinyinWenKai-v0.200.zip) |
+| [夜鹭拼音文楷](licenses/fonts/WenKai/NOTICE.md) | 霞鹜文楷 GB | Klee One | [完整发布包](https://github.com/TasuiD/YeluPinyin/releases/download/v0.203/YeluPinyinWenKai-v0.203.zip) |
 
-[黑体、宋体、仿宋 v0.202 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.202) · [黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
+[文楷 v0.203 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.203) · [黑体、宋体、仿宋 v0.202 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.202) · [黑体 v0.201 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.201) · [四款 v0.200 发行说明](https://github.com/TasuiD/YeluPinyin/releases/tag/v0.200)
 
 仿宋的「戚」与拼音 q 的下伸笔画可能轻微相接。下文样张使用黑体、宋体、仿宋、楷体和文楷。楷体仍在开发中，暂未发布。
 
-文楷与旧版的字体名称和内部版本号相同。已安装旧版的用户请先移除旧版，再安装新版。
+已安装文楷的用户请先退出正在使用它的软件，安装时按提示替换旧版。
 
 解压后，打开 `README.txt` 快速入门。中文手册为 `使用手册_UserGuide.html`，英文手册为 `UserGuide.en.html`。字体在 `字体_fonts/`，许可证和第三方资源说明在 `许可证_licenses/`。
 

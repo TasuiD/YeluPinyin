@@ -275,7 +275,7 @@ function startCarousel(){
   if(loading || headlines.Hei)return
   loading=true
   const script=document.createElement('script')
-  script.src=new URL('headlines.js?v=209',assetBase)
+  script.src=new URL('headlines.js?v=212',assetBase)
   script.onload=()=>{
    loading=false
    if(index!==0)schedule()

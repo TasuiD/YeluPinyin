@@ -125,7 +125,7 @@ article{padding:24px 0}
 h3{font-size:22px}
 }
 @media(max-width:510px){.wrap{width:90%}}
-@font-face{font-family:Trial;src:url(WenKai.woff2?v=200-ge4) format("woff2");font-display:swap}
+@font-face{font-family:Trial;src:url(WenKai.woff2?v=203-ge4) format("woff2");font-display:swap}
 
 
 textarea.ink,#view.ink{display:block;min-width:0;width:100%;padding:3px 0;resize:none;overflow:hidden;field-sizing:content;min-height:1.92em;max-height:60vh;overflow-y:auto;text-align:left;font:inherit;font-family:PreviewWenKai,serif;line-height:1.92;letter-spacing:normal;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--ink);border:0;border-radius:0;background:white;cursor:text;scroll-margin-top:96px;caret-color:#111}
@@ -480,8 +480,8 @@ footer .support{grid-column:span 2}
 @font-face{font-family:YeluSong;src:url(Song.woff2?v=200-ge4) format("woff2");font-display:swap}
 @font-face{font-family:YeluHei;src:url(Hei.woff2?v=201-ge4) format("woff2");font-display:swap}
 @font-face{font-family:YeluFangSong;src:url(FangSong.woff2?v=200-ge4) format("woff2");font-display:swap}
-@font-face{font-family:PreviewWenKai;src:url(samples/WenKai.woff2?v=209) format("woff2");font-display:swap}
-@font-face{font-family:PreviewCases;src:url(samples/WenKai-cases.woff2?v=209) format("woff2");font-display:swap}
+@font-face{font-family:PreviewWenKai;src:url(samples/WenKai.woff2?v=212) format("woff2");font-display:swap}
+@font-face{font-family:PreviewCases;src:url(samples/WenKai-cases.woff2?v=212) format("woff2");font-display:swap}
 @font-face{font-family:PreviewSong;src:url(samples/Song.woff2?v=209) format("woff2");font-display:swap}
 @font-face{font-family:PreviewHei;src:url(samples/Hei.woff2?v=209) format("woff2");font-display:swap}
 @font-face{font-family:PreviewFangSong;src:url(samples/FangSong.woff2?v=209) format("woff2");font-display:swap}
